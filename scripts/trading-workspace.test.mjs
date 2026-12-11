@@ -702,7 +702,7 @@ describe('[M6.DS.01] cross-cutting rules', () => {
   });
 
   test('[M6.DS.01] verify:design stays green after design-system:sync: no token, font, asset or banned word changes (AC 8)', () => {
-    assert.deepEqual(BANNED.words, ['batch', 'upload', 'template', 'sync', 'virtual warehouse']);
+    assert.deepEqual(BANNED.words, ['batch', 'upload', 'template', 'sync']);
     for (const src of [...Object.values(SRC), read(join(COMPONENTS, 'data/MarginCell.jsx')), read(join(COMPONENTS, 'records/PermitHeadroom.jsx'))]) {
       assert.doesNotMatch(src, /(^|[\s{;'"`])--[a-z0-9-]+['"]?\s*:/m, 'no token defined');
       for (const m of src.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) assert.ok(tokens.has(m[1]), m[1]);

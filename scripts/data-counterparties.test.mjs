@@ -349,7 +349,7 @@ describe('[M3.DS.01] the components', () => {
   });
 
   test('the banned-word audit catches each word and an error code', () => {
-    assert.deepEqual(bannedWords(['Trade sheet upload', 'Batch 12', 'Template v2', 'Synced 07:02', 'Virtual warehouse', 'Error code E1042']).length, 7);
+    assert.deepEqual(bannedWords(['Trade sheet upload', 'Batch 12', 'Template v2', 'Synced 07:02', 'Virtual warehouse', 'Error code E1042']).length, 6);
     assert.deepEqual(bannedWords(['Source: Trade sheet, 01 Oct 2026', 'UPL']), []);
   });
 

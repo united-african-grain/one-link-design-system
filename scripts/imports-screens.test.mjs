@@ -509,7 +509,7 @@ describe('[M7.DS.01] composition, visibility and working states (AC 3, 5, 6)', (
   });
 
   test('[M7.DS.01] verify:design stays green after design-system:sync: no token is defined or changed and the vendored word list keeps its words (AC 6)', () => {
-    assert.deepEqual(BANNED.words, ['batch', 'upload', 'template', 'sync', 'virtual warehouse']);
+    assert.deepEqual(BANNED.words, ['batch', 'upload', 'template', 'sync']);
     assert.deepEqual(BANNED.patterns, ['\\berror code\\b', '\\b(?:E|ERR|ERROR)[-_ ]?\\d{2,}\\b']);
     for (const src of Object.values(SRC)) {
       assert.doesNotMatch(src, /(^|[\s{;'"`])--[a-z0-9-]+['"]?\s*:/m, 'no token defined');

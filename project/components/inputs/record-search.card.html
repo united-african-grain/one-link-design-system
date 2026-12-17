@@ -1,0 +1,35 @@
+<!-- @dsCard group="Components" viewport="900x760" subtitle="Find one record by typing: results, closest names, error, chosen, and the side sheet" name="Inputs · Record search" -->
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@1.39.0/dist/umd/lucide.min.js"></script>
+
+<script src="../../_ds_bundle.js" onerror="void 0"></script>
+<script src="../_loader.js"></script>
+<style>body{margin:0;padding:16px;background:var(--surface)} .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start} .col{display:flex;flex-direction:column;gap:8px;min-width:0} .lbl{font:var(--font-caption-1);color:var(--content-tertiary)} .stage{position:relative;height:300px;overflow:hidden;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border-light)} @media (max-width:699px){.g2{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+loadDS('../').then((DS) => {
+const { Field, RecordSearch, RecordSearchList, RecordSearchSheet } = DS;
+const PEOPLE = [['Mulungushi Mills', 'Mill, Kabwe'], ['Mulungushi Farms Ltd', 'Commercial farmer, Chibombo'], ['Lakeside Milling', 'Mill, Mazabuka'], ['Kafue Estates', 'Commercial farmer, Kafue'], ['Chisamba Grain Co', 'Trader, Chisamba']]
+  .map(([main, detail], i) => ({ key: 'k' + i, main, detail, open: true }));
+const find = async (t) => { const w = t.toLowerCase().split(/\s+/).filter(Boolean); await new Promise((r) => setTimeout(r, 250)); return { results: PEOPLE.filter((p) => w.every((x) => (p.main + ' ' + p.detail).toLowerCase().includes(x))), more: false }; };
+const record = (p) => ({ ...p, href: '#', facts: [{ label: 'Type', value: p.detail.split(', ')[0] }, { label: 'District', value: p.detail.split(', ')[1] }] });
+const L = ({ t, children }) => <div className="col"><span className="lbl">{t}</span>{children}</div>;
+function Demo() {
+  const [v, setV] = React.useState(null);
+  return <div className="g2">
+    <L t="try it"><Field label="Customer"><RecordSearch word="customer" hint="Type a name" value={v} search={find} read={async (k) => record(PEOPLE.find((p) => p.key === k))} onPick={(r) => setV({ text: r.main, href: r.href })} onClear={() => setV(null)} /></Field></L>
+    <L t="chosen"><Field label="Sales contract"><RecordSearch word="sales contract" value={{ text: 'SYN4702', href: '#' }} /></Field></L>
+    <L t="results, more match"><RecordSearchList id="a" word="sales contract" typed="syn47 soya" active={0} answer={{ more: true, results: [{ key: '1', main: 'SYN4702', detail: 'Mulungushi Mills, Soya beans, delivered, Balance 290.00 MT', open: true }, { key: '2', main: 'SYN4711', detail: 'Mulungushi Mills, Soya beans, collected, Balance 1,200.00 MT', open: true }] }} /></L>
+    <L t="nothing matched, closest names"><RecordSearchList id="b" word="customer" typed="mulungishi" answer={{ closest: true, results: PEOPLE.slice(0, 2) }} /></L>
+    <L t="no page for this login"><RecordSearchList id="c" word="truck" typed="bap9229" answer={{ results: [{ key: '1', main: 'BAP 9229', detail: 'Kafue Haulage, legal payload 30.00 MT', open: false }] }} /></L>
+    <L t="error"><RecordSearchList id="d" word="customer" failed /></L>
+    <L t="open to check"><div className="stage"><RecordSearchSheet contained word="customer" record={record(PEOPLE[0])} /></div></L>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+});
+</script></body></html>

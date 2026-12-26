@@ -131,10 +131,10 @@ export function TwFields({ children, min = 220 }) {
 /** The view selector, filters and search of a list view (UX-07). */
 export function TwFilters({ view, children }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+    <ListBar>
       <ScrollRow><Capsule chevron selected>{view}</Capsule>{children}</ScrollRow>
       <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-    </div>
+    </ListBar>
   );
 }
 

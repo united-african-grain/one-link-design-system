@@ -88,10 +88,10 @@ export function FarmDirectConsignments({ state = 'All', onOpen }) {
         <Button variant="outline" size="small" icon="upload" onClick={() => onOpen && onOpen('import')}>Import</Button>
         <Button size="small" icon="plus" onClick={() => onOpen && onOpen('new')}>New</Button>
       </>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>{waiting ? 'Waiting for a side' : 'All consignments'}</Capsule><Capsule chevron>Farmer</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       {rows.length ? (
         <Card padding={4}>
           <HmTable rows={rows} columns={[
@@ -281,10 +281,10 @@ export function FollowUp({ state = 'Follow-up', onOpen }) {
   return (
     <Sections>
       <HmHead title="Exceptions" count={rows.length} right={<Button variant="outline" size="small" icon="download" loading={state === 'Exporting'}>Export</Button>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>Follow-up</Capsule><Capsule chevron>Type</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       <Card padding={rows.length ? 4 : 16}>
         <ExceptionList rows={rows} variant="clerk" priceTier onOpen={onOpen} onOpenRecord={onOpen} />
       </Card>

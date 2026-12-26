@@ -140,10 +140,10 @@ export function imBlocking(legs) {
 /** A list view's view selector, filters and search (UX-07): saved views in the selector, never pill chips. */
 export function ImListBar({ view, filters, search = 'Search this list' }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+    <ListBar>
       <ScrollRow><Capsule chevron selected>{view}</Capsule>{filters}</ScrollRow>
       <SearchField placeholder={search} hint={null} maxWidth={320} />
-    </div>
+    </ListBar>
   );
 }
 

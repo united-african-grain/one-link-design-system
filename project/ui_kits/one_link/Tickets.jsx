@@ -82,10 +82,10 @@ function WbHead({ title, count, meta, right }) {
 /** The view selector, filters and search row of a list view (UX-07). */
 function WbFilters({ view, filters, search }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+    <ListBar>
       <ScrollRow><Capsule chevron selected>{view}</Capsule>{filters}</ScrollRow>
       <SearchField placeholder={search} hint={null} maxWidth={320} />
-    </div>
+    </ListBar>
   );
 }
 

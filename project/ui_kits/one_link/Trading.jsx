@@ -352,10 +352,10 @@ export function PriorityList({ state = 'Short contracts', onOpen }) {
   return (
     <Sections>
       <HmHead title="Priority list" count={rows.length} meta={<HmRefreshed time={CV_AS_OF} />} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>Short contracts</Capsule><Capsule chevron>Commodity</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       {rows.length ? (
         <Card padding={4}>
           <HmTable rows={rows} columns={columns} expanded={open} expandLabel={(r) => `Show suppliers to call, ${r.id}`}

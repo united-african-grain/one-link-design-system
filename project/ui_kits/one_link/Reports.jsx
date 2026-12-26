@@ -40,10 +40,10 @@ export function ReportsList({ state = 'All', onOpen }) {
   return (
     <Sections>
       <HmHead title="Reports" count={rows.length} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>All reports</Capsule></ScrollRow>
         <SearchField placeholder="Search reports" hint={null} maxWidth={320} value={state === 'No match' ? 'Margin' : ''} onChange={() => {}} />
-      </div>
+      </ListBar>
       {rows.length ? (
         <Card padding={4}>
           <HmTable rows={rows} columns={[

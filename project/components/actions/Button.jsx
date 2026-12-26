@@ -41,7 +41,7 @@ export function Button({ variant = 'primary', size = 'medium', icon, iconRight, 
   return (
     <button type={type} disabled={disabled} aria-busy={loading || undefined} onClick={inert ? undefined : onClick}
       {...handlers}
-      style={{ position: 'relative', display: fullWidth ? 'flex' : 'inline-flex', width: fullWidth ? '100%' : undefined, alignItems: 'center', justifyContent: 'center', gap: 4,
+      style={{ position: 'relative', display: fullWidth ? 'flex' : 'inline-flex', width: fullWidth ? '100%' : undefined, flexShrink: 0, alignItems: 'center', justifyContent: 'center', gap: 4,
         height: s.h, padding: `0 ${s.px}px`, borderRadius: s.r, border: 0, background: bg, color: fg, font: s.font, letterSpacing: s.ls, fontFeatureSettings: 'var(--features-text)',
         cursor: inert ? (loading ? 'progress' : 'not-allowed') : 'pointer', outline: 'none', boxShadow: shadow, whiteSpace: 'nowrap', userSelect: 'none',
         transform: down && !reduced ? 'scale(var(--scale-press-button))' : 'scale(1)', transition: 'background var(--dur-default) var(--ease-default), transform var(--dur-default) var(--ease-default), box-shadow var(--dur-default) var(--ease-default)', ...style }} {...rest}>

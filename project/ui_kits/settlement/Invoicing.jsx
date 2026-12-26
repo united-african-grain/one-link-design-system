@@ -69,10 +69,10 @@ export function stInvoicingFrame(screen, state) {
 /** A view and filters on a list (UX-07): the saved view first, filters after it, search at the right. */
 export function StListBar({ view, filters, search = 'Search this list' }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+    <ListBar>
       <ScrollRow><Capsule chevron selected>{view}</Capsule>{filters}</ScrollRow>
       <SearchField placeholder={search} hint={null} maxWidth={320} />
-    </div>
+    </ListBar>
   );
 }
 /** Loading: a skeleton in the page's footprint, no text (S57). */

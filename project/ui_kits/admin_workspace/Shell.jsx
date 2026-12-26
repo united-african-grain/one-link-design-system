@@ -81,10 +81,10 @@ export function ListView({ title, objects, view, filters, search, columns, rows,
   return (
     <Sections>
       <SetupHead title={title} count={rows.length} right={primary} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow>{view ? <Capsule chevron selected>{view}</Capsule> : null}{filters}</ScrollRow>
         <SearchField placeholder={search} hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       {rows.length ? <SetupTable columns={columns} rows={rows} /> : <Card><EmptyState title={`No ${objects} to display.`} /></Card>}
     </Sections>
   );

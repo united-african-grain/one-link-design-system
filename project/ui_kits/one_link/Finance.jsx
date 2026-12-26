@@ -375,10 +375,10 @@ export function ExchangeRates({ state = 'Rates', onOpen }) {
       <HmHead title="Exchange rates" count={rows.length} right={<Button size="small" icon="plus">New</Button>} />
       {state === 'No rate today' ? <ConditionBanner>No rate for 27 Sep 2026. Payments dated 27 Sep 2026 wait for that day's rate.</ConditionBanner> : null}
       <WithRail rail={source}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        <ListBar>
           <ScrollRow><Capsule chevron selected>USD to ZMW</Capsule></ScrollRow>
           <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-        </div>
+        </ListBar>
         {state === 'Rate already entered' ? <Refusal action="Save" reason="A rate for 26 Sep 2026 already exists. Correct it instead" /> : null}
         <Card padding={4}>
           <HmTable rows={rows} columns={[

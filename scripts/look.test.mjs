@@ -54,6 +54,11 @@ describe('the look', () => {
     for (const f of ['SearchField', 'RecordSearch']) assert.match(read(`components/inputs/${f}.jsx`), /FOCUS_RING/);
     assert.match(read('components/inputs/Field.jsx'), /large \? 48 : 36/);
   });
+  test('a list row is laid out once, by ListBar, and a button never squashes', () => {
+    const kits = ['one_link', 'settlement', 'trading_workspace', 'imports', 'admin_workspace'].flatMap((k) => readdirSync(new URL(`../project/ui_kits/${k}`, import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => `ui_kits/${k}/${f}`));
+    for (const f of kits) assert.doesNotMatch(read(f), /justifyContent: 'space-between' \}\}>\s*(<ScrollRow>[\s\S]{0,600}?<\/ScrollRow>|<Capsule[^\n]*)\s*<SearchField/, f);
+    assert.match(read('components/actions/Button.jsx'), /flexShrink: 0/);
+  });
   test('every component file is in the loader, after what it composes', () => {
     const files = JSON.parse(read('components/_loader.js').match(/var FILES = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
     const on = (d) => readdirSync(new URL(`../project/components/${d}`, import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => `${d}/${f}`);

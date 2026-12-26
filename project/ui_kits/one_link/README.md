@@ -14,7 +14,7 @@ Click-through recreation of the owner-facing platform. `index.html` mounts the s
 | 09 Stock board | `StockBoard.jsx` | Owner · Stock Control (restricted cells) |
 | 10 Credit book | `CreditBook.jsx` | approved price, read only, with its approval date and history (M5.DS.02) |
 
-`Shell.jsx` holds the layout parts every screen shares: `Page`, `WithRail`, `PageHead`, `SectionLabel`, `FigureStrip`.
+`Shell.jsx` holds the layout parts every screen shares: `Page`, `WithRail`, `PageHead`, `SectionLabel`, `FigureStrip`, `TitleRow` (a page that lays out its own title), `ListBar` (views at the left, search at the right, over every list) and `Filters` (labelled filters in even columns). A screen never lays these rows out by hand.
 
 `Page` is the signed-in frame: it renders the design system's `AppShell` (260px sidebar with the modules and the active module's sections, 56px toolbar with breadcrumb, search, sync, digest and the account menu) around the centred content column, with the chart attribution below. `module`, `onModule`, `sync`, `syncLabel` and `children` are all a screen needs; `nav`, `section`, `onSection`, `breadcrumb`, `user`, `menu` and `foot` are optional and default to `MODULES` and the placeholder user, so any kit that reuses `Page` gets the frame without changes.
 

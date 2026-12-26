@@ -66,7 +66,7 @@ export function PageHead({ title, meta, right, intro, breadcrumb, children }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
       {breadcrumb ? <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4, ...textStyle('body-3', { tone: 'tertiary' }) }}>{breadcrumb.map((b, i) => <React.Fragment key={i}>{i > 0 ? <Icon name="chevron-right" size={14} /> : null}<span>{b}</span></React.Fragment>)}</span> : null}
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', minHeight: 36 }}>
         <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
           <Text variant="page-title" style={{ overflowWrap: 'anywhere' }}>{title}</Text>
           {meta ? <span style={{ display: 'block', ...textStyle('body-3', { tone: 'secondary' }), fontVariantNumeric: 'tabular-nums' }}><MetaParts meta={meta} /></span> : null}
@@ -83,7 +83,7 @@ export function PageHead({ title, meta, right, intro, breadcrumb, children }) {
     the title; a button is never squashed beside it. */
 export function TitleRow({ title, children }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px 10px', minWidth: 0 }}>
+    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px 10px', minWidth: 0, minHeight: 36 }}>
       <Text variant="page-title" style={{ minWidth: 0, marginRight: 'auto', overflowWrap: 'anywhere' }}>{title}</Text>
       {children}
     </div>

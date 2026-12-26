@@ -429,10 +429,10 @@ export function ItemsToApproveList({ state = 'With items', onOpen }) {
   return (
     <Sections>
       <HmHead title="Items to approve" count={rows.length} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>Assigned to me</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       {rows.length ? (
         <Card padding={4}>
           <HmTable rows={rows} columns={[
@@ -456,10 +456,10 @@ export function OwnerExceptions({ state = 'Open', onOpen }) {
   return (
     <Sections>
       <HmHead title="Exceptions" count={rows.length} right={<Button variant="outline" size="small" icon="download" loading={state === 'Exporting'}>Export</Button>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>All open exceptions</Capsule><Capsule chevron>Type</Capsule><Capsule chevron>Owner</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       <Card padding={rows.length ? 4 : 16}>
         <ExceptionList rows={rows} variant="owner" priceTier onOpen={onOpen} onOpenRecord={onOpen} />
       </Card>

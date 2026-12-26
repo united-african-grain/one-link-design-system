@@ -549,10 +549,10 @@ export function ItemsToApprove({ state = 'Waiting' }) {
     <AppShell nav={[{ items: MODULES }]} module="command" breadcrumb={['Command Center', 'Items to approve']} sync={null} user={admin ? ADMIN : OWNER}>
       <Sections>
         <SetupHead title="Items to approve" count={rows.length} />
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        <ListBar>
           <Capsule chevron selected>Assigned to me</Capsule>
           <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-        </div>
+        </ListBar>
         {rows.length ? (
           <SetupTable rowKey="id" columns={[
             { key: 'item', label: 'Item', render: (r) => <RecordLink>{r.item}</RecordLink> },

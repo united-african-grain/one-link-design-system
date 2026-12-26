@@ -314,10 +314,10 @@ export function TradeBoardM6({ state, onOpen }) {
     <Sections>
       <HmHead title="Trades" count={gateView ? TW_GATE.length : rows.length} meta={<HmRefreshed time={TW_AS_OF} />}
         right={<><Button variant="outline" size="small" icon="download">Export</Button><Button size="small">New</Button></>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>{gateView ? 'Gate purchases' : state === 'Closed with balance' ? 'Closed trades' : 'All trades'}</Capsule><Capsule chevron>Commodity</Capsule><Capsule chevron>Status</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'var(--card-gap)', alignItems: 'start' }}>{rail}</div>
       {table}
       {gateView ? (
@@ -491,13 +491,13 @@ export function StockBoardM6({ state }) {
   return (
     <Sections>
       <HmHead title="Stock by storage unit" count={rows.length} meta={<HmRefreshed time={TW_AS_OF} />} right={<Button variant="outline" size="small" icon="download">Export</Button>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow>
           <Capsule chevron selected>{state === 'Third-party sites' ? 'Third-party sites' : state === 'Owned by others' ? 'Owned by others' : 'All storage units'}</Capsule>
           <Capsule chevron>Site</Capsule><Capsule chevron>Owner</Capsule><Capsule chevron>Grade</Capsule>
         </ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       {state === 'By storage unit' ? (
         <HmCard title="Where the stock is" count={TW_SITUATIONS.length} objects="situations">
           <HmTable rows={TW_SITUATIONS} columns={[

@@ -16,10 +16,10 @@ export function Page({ module, onModule, sync = 'live', syncLabel, nav, section,
   );
 }
 
-/** Vertical stack with the section gap: 24px, 32px from 1024px. */
+/** Vertical stack with the section gap: --section-gap, --section-gap-desktop from 1024px. */
 export function Sections({ children, style }) {
   const desktop = useMinWidth(1024);
-  return <div style={{ display: 'flex', flexDirection: 'column', gap: desktop ? 32 : 24, minWidth: 0, ...style }}>{children}</div>;
+  return <div style={{ display: 'flex', flexDirection: 'column', gap: desktop ? 'var(--section-gap-desktop)' : 'var(--section-gap)', minWidth: 0, ...style }}>{children}</div>;
 }
 
 /** Content column + sticky rail (top 128px), 40px gap. Rail 320px from 1152px, 358px from 1280px; below 1152px a single column with the rail stacked first, under the page head. */
@@ -70,6 +70,44 @@ export function PageHead({ title, meta, right, intro, breadcrumb, children }) {
       </div>
       {intro ? <span style={{ ...textStyle('body-3', { tone: 'secondary' }), maxWidth: 640, textWrap: 'pretty' }}>{intro}</span> : null}
       {children}
+    </div>
+  );
+}
+
+/** The row a page lays out itself (Setup): its title at the left, its buttons at the right. When they do not fit the buttons go under
+    the title; a button is never squashed beside it. */
+export function TitleRow({ title, children }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px 10px', minWidth: 0 }}>
+      <Text variant="page-title" style={{ minWidth: 0, marginRight: 'auto', overflowWrap: 'anywhere' }}>{title}</Text>
+      {children}
+    </div>
+  );
+}
+
+/** The row over a list: its views, then any choice, then Search this list, which always ends the row at the right. The views come first;
+    the last child is the search. On a phone each takes the full width, one under the other. */
+export function ListBar({ children }) {
+  const wide = useMinWidth(640);
+  const items = React.Children.toArray(children);
+  return (
+    <div data-list-bar style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 12, minWidth: 0 }}>
+      {items.map((c, i) => {
+        const last = i === items.length - 1;
+        return <div key={i} style={{ minWidth: 0, flex: !wide ? '1 1 100%' : last ? '0 1 320px' : i === 0 ? '1 1 auto' : '0 1 200px' }}>{c}</div>;
+      })}
+    </div>
+  );
+}
+
+/** Labelled filters over a list, in even columns; the search is last and two columns wide. Two to a row on a phone, the search on a row
+    of its own. */
+export function Filters({ children, search }) {
+  const wide = useMinWidth(640);
+  return (
+    <div data-filters style={{ display: 'grid', gridTemplateColumns: wide ? 'repeat(auto-fill, minmax(160px, 1fr))' : 'repeat(2, minmax(0, 1fr))', gap: 12, alignItems: 'end', minWidth: 0 }}>
+      {children}
+      {search ? <div style={{ gridColumn: wide ? 'span 2' : '1 / -1', minWidth: 0 }}>{search}</div> : null}
     </div>
   );
 }

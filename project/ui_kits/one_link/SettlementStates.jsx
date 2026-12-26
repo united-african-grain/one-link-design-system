@@ -110,10 +110,10 @@ export function TradeBoardM7({ state, onOpen }) {
     <Sections>
       <HmHead title="Trades" count={ST_BOARD_TRADES.length} meta={<HmRefreshed time="01 Oct 2026, 07:02 CAT" />}
         right={<><Button variant="outline" size="small" icon="download">Export</Button><Button size="small">New</Button></>} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <ListBar>
         <ScrollRow><Capsule chevron selected>Active trades</Capsule><Capsule chevron>Commodity</Capsule><Capsule chevron>Cost category</Capsule></ScrollRow>
         <SearchField placeholder="Search this list" hint={null} maxWidth={320} />
-      </div>
+      </ListBar>
       <Card padding={4}>
         <HmTable rows={ST_BOARD_TRADES} expanded={[open]} expandLabel={(r) => `Show the money, ${r.id}`}
           expand={(r) => (r.id === open ? <StBoardSection trade={r} state={state} tier={tier} /> : null)}

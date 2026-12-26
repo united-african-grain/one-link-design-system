@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="860x980" subtitle="Date, month, time, and date and time, from one calendar" name="Inputs · Date" -->
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@1.39.0/dist/umd/lucide.min.js"></script>
+
+<script src="../../_ds_bundle.js" onerror="void 0"></script>
+<script src="../_loader.js"></script>
+<style>body{margin:0;padding:16px;background:var(--surface)} .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start} .col{display:flex;flex-direction:column;gap:8px;min-width:0} .lbl{font:var(--font-caption-1);color:var(--content-tertiary)} .stage{position:relative;height:300px;overflow:hidden;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border-light)} @media (max-width:699px){.g2{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+loadDS('../').then((DS) => {
+const { Field, DateInput, CalendarPanel } = DS;
+const NOW = '2026-12-26T14:05';
+const L = ({ t, children }) => <div className="col"><span className="lbl">{t}</span>{children}</div>;
+const Try = ({ label, ...p }) => { const [v, set] = React.useState(p.value); return <Field label={label}><DateInput {...p} now={NOW} value={v} onChange={set} /></Field>; };
+const Panel = (p) => { const [v, set] = React.useState(p.value); return <div><CalendarPanel {...p} now={NOW} value={v} onPick={set} /></div>; };
+function Demo() {
+  return <div className="g2">
+    <L t="try it"><Try label="Date paid" value="2026-12-10" max="2026-12-26" required /></L>
+    <L t="try it"><Try label="Offloaded" kind="datetime-local" value="2026-12-24T09:40" /></L>
+    <L t="date, nothing after today"><Panel value="2026-12-10" max="2026-12-26" required /></L>
+    <L t="date and time"><Panel kind="datetime-local" value="2026-12-24T09:40" /></L>
+    <L t="month"><Panel kind="month" value="2026-11" /></L>
+    <L t="time"><Panel kind="time" value="14:05" /></L>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+});
+</script></body></html>

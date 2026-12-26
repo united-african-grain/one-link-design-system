@@ -6,7 +6,7 @@
     'core/Icon.jsx', 'core/Interaction.jsx', 'core/Text.jsx', 'core/Avatar.jsx', 'core/Logo.jsx',
     'actions/Button.jsx', 'actions/PressButton.jsx', 'actions/Capsule.jsx', 'actions/Segmented.jsx', 'actions/LineStepper.jsx', 'actions/AssistantLauncher.jsx',
     'feedback/StatusMark.jsx', 'feedback/TrustChip.jsx', 'feedback/Banner.jsx', 'feedback/SeverityTag.jsx', 'feedback/EmptyState.jsx', 'feedback/Skeleton.jsx', 'feedback/Dialog.jsx', 'feedback/CitationChip.jsx', 'feedback/AssistantPanel.jsx',
-    'inputs/Field.jsx', 'inputs/SearchField.jsx',
+    'inputs/Field.jsx', 'inputs/SearchField.jsx', 'inputs/DateInput.jsx',
     'navigation/Tabs.jsx', 'navigation/SyncStatus.jsx', 'navigation/Header.jsx', 'navigation/AppShell.jsx', 'navigation/AuthShell.jsx', 'navigation/DocsShell.jsx', 'navigation/MobileShell.jsx', 'navigation/CommodityTabs.jsx',
     'data/QuantityChip.jsx', 'data/ShareBar.jsx', 'data/Figure.jsx', 'data/Card.jsx', 'data/RailRow.jsx', 'data/DataTable.jsx', 'data/ChartCard.jsx', 'data/QrCode.jsx', 'data/Ticker.jsx',
     'records/EvidenceTile.jsx', 'records/Timeline.jsx', 'records/ActionPanel.jsx', 'records/ReconcilePanel.jsx', 'records/Facts.jsx',

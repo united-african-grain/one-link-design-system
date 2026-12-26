@@ -158,7 +158,7 @@ function TaskAction({ children }) {
 
 function TaskCard({ task = TASK }) {
   return (
-    <Card padding={16} gap={8}>
+    <Card boxed padding={16} gap={8}>
       <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Text variant="body-4" tone="secondary">Delivery note</Text>
         <Text variant="heading-3" strong tabular>{task.ref}</Text>
@@ -175,14 +175,14 @@ export function FieldTasks({ state = 'Tasks' }) {
     <FieldPhone title="Field tasks" area="tasks">
       <CaptureStatus online={!offline} pending={pendingSyncCount(tasks.filter((t) => t.sync).map((t) => ({ sync: t.sync })))} />
       {tasks.length ? tasks.map((t) => (
-        <Card key={t.id} padding={16} gap={8} interactive onClick={() => {}}>
+        <Card boxed key={t.id} padding={16} gap={8} interactive onClick={() => {}}>
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <Text variant="body-2" strong tabular>{t.ref}</Text>
             {t.sync ? <StatusMark kind="pending" label="Pending sync" size="body-4" /> : null}
           </span>
           <SummaryList items={[{ label: 'Task', value: t.task }, { label: 'Deliver to', value: t.to }, { label: 'Load', value: t.load }]} />
         </Card>
-      )) : <Card><EmptyState title="No field tasks to display." /></Card>}
+      )) : <Card boxed><EmptyState title="No field tasks to display." /></Card>}
     </FieldPhone>
   );
 }
@@ -206,7 +206,7 @@ export function ProveDelivery({ state = 'Photograph' }) {
       <CaptureStatus online={!offline} pending={pendingSyncCount(captures)} />
       <TaskCard />
       {synced ? <Banner tone="success">Proof of delivery synced.</Banner> : null}
-      <Card title="Photograph" padding={16}>
+      <Card boxed title="Photograph" padding={16}>
         {photo ? (
           <span style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
             <EvidenceTile caption="photo-dn10000441" time="14:41" />
@@ -214,7 +214,7 @@ export function ProveDelivery({ state = 'Photograph' }) {
           </span>
         ) : <PressButton kind="large" variant="outline" fullWidth icon="camera" loading={state === 'Capturing'}>Take photograph</PressButton>}
       </Card>
-      <Card title="Receiver signature" padding={16}>
+      <Card boxed title="Receiver signature" padding={16}>
         {signed ? <EvidenceTile kind="document" caption="signature-dn10000441" time="14:43" /> : (
           <Field error={state === 'Signature missing' ? 'Receiver signature is required.' : null}>
             <PressButton kind="large" variant="outline" fullWidth icon="pencil" disabled={!photo}>Capture signature</PressButton>
@@ -222,7 +222,7 @@ export function ProveDelivery({ state = 'Photograph' }) {
         )}
       </Card>
       {details ? (
-        <Card padding={16} gap={16}>
+        <Card boxed padding={16} gap={16}>
           <Field label="Receiver name" required><Input defaultValue="J. Mwanza" disabled={sending || synced} /></Field>
           <Field label="Received (bags)" required><Input inputMode="numeric" align="right" defaultValue="400" disabled={sending || synced} /></Field>
         </Card>
@@ -247,14 +247,14 @@ export function DeliveryRefused({ state = 'Reason' }) {
     <FieldPhone title="Delivery refused" task>
       <CaptureStatus online={state !== 'Queued'} pending={pendingSyncCount(sending ? [{ sync: state === 'Sending' ? 'sending' : 'queued' }] : [])} />
       <TaskCard />
-      <Card padding={16} gap={16}>
+      <Card boxed padding={16} gap={16}>
         <Field label="Reason" required error={missing ? 'Reason is required.' : null}>
           <Select options={REFUSAL_REASONS} defaultValue={missing ? 'Choose a reason' : 'Damaged bags'} invalid={missing} disabled={sending} />
         </Field>
         <Field label="Receiver name" required><Input defaultValue="J. Mwanza" disabled={sending} /></Field>
         <Field label="Comment"><Input multiline defaultValue="12 bags torn at the seams." disabled={sending} /></Field>
       </Card>
-      <Card title="Photograph" padding={16}>
+      <Card boxed title="Photograph" padding={16}>
         <EvidenceTile caption="photo-dn10000441-refused" time="14:52" />
       </Card>
       <TaskAction>
@@ -278,7 +278,7 @@ export function PendingSync({ state = 'Offline' }) {
   return (
     <FieldPhone title="Pending sync" area="sync">
       <CaptureStatus online={state !== 'Offline'} pending={pendingSyncCount(captures)} />
-      <Card padding={16} gap={16}>
+      <Card boxed padding={16} gap={16}>
         {captures.length ? captures.map((c) => <CaptureTile key={c.id} kind={c.kind} title={c.title} meta={c.meta} sync={c.sync} />)
           : <EmptyState title="No captures to display." />}
       </Card>

@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { CaptureTile, pendingSyncCount, CaptureStatus, PinPad, MobileShell, Card, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const AREAS = [{ value: 'tasks', label: 'Tasks', icon: 'list-checks' }, { value: 'sync', label: 'Pending sync', icon: 'refresh-cw' }];
 function Demo(){
   const captures = [

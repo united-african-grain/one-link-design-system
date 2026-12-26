@@ -36,13 +36,13 @@ export function ActionPanel({ tile, context, subject, tabs, tab, onTab, menu, ch
   );
 }
 
-/** Amount row: body-1 label left; right-aligned display-4-condensed figure with a quaternary unit. */
+/** Amount row: body-1 label left; right-aligned display-4 figure with a quaternary unit. */
 export function AmountRow({ label, value, unit, sub }) {
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 }}>
       <span style={textStyle('body-1')}>{label}</span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}><span style={textStyle('display-4-condensed', { tabular: true })}>{value}</span>{unit ? <span style={textStyle('body-2', { tone: 'quaternary' })}>{unit}</span> : null}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}><span style={textStyle('display-4', { tabular: true })}>{value}</span>{unit ? <span style={textStyle('body-2', { tone: 'quaternary' })}>{unit}</span> : null}</span>
         {sub ? <span style={{ ...textStyle('body-4', { tone: 'tertiary' }), fontVariantNumeric: 'tabular-nums' }}>{sub}</span> : null}
       </span>
     </div>

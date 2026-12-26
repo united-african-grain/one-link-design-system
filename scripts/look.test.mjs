@@ -1,0 +1,68 @@
+// The look of a signed-in page: sections without boxes, one title, fields that read as fields, figures that open marked as such.
+//   npm test
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { transformSync } from 'esbuild';
+
+const read = (p) => readFileSync(new URL(`../project/${p}`, import.meta.url), 'utf8');
+const h = (type, props, ...children) => ({ type, props: props || {}, children: children.flat() });
+const React = { createElement: h, Fragment: 'fragment' };
+const still = () => ({ hover: false, down: false, focusVisible: false, handlers: {} });
+/** One component from its source, with React and the shared helpers stood in for. */
+function load(path, name) {
+  const src = read(`components/${path}`).replace(/^import[^\n]*$/gm, '').replace(/^export\s+/gm, '');
+  const code = transformSync(src, { loader: 'jsx', jsx: 'transform' }).code;
+  return Function('React', 'textStyle', 'useInteraction', 'usePrefersReducedMotion', 'Icon', 'NotSet', 'MetaParts_', `${code}\nreturn ${name};`)(React, (font, o = {}) => ({ font, ...o }), still, () => false, 'Icon', 'NotSet');
+}
+const flat = (n) => (n && typeof n === 'object' ? [n, ...(n.children || []).flatMap(flat)] : []);
+const has = (n, attr) => flat(n).find((x) => x.props && attr in x.props);
+
+describe('the look', () => {
+  const Card = load('data/Card.jsx', 'Card');
+  test('a section has no box, and its title sits over a line', () => {
+    const el = Card({ title: 'Products', children: [] });
+    for (const k of ['background', 'boxShadow', 'padding', 'borderRadius']) assert.equal(el.props.style[k], undefined, k);
+    assert.equal(has(el, 'data-card-head').props.style.boxShadow, 'inset 0 -1px 0 var(--border)');
+  });
+  test('a card pressed as a whole keeps its box and has no line', () => {
+    const el = Card({ title: 'White maize', interactive: true, children: [] });
+    assert.equal(el.props.style.boxShadow, 'var(--shadow-minimal-soft)');
+    assert.equal(el.props.style.padding, 16);
+    assert.equal(has(el, 'data-card-head').props.style.boxShadow, undefined);
+  });
+  test('the phone app keeps its boxed cards until its own look is done', () => {
+    for (const f of ['ImportsApp', 'OwnerApp', 'TradingApp', 'DeliveryProof', 'FieldApp']) assert.doesNotMatch(read(`ui_kits/field_app/${f}.jsx`), /<Card(?! boxed)[ >]/, f);
+  });
+  test('a tile that opens keeps its box; one that opens nothing does not', () => {
+    const KpiTile = load('data/KpiTile.jsx', 'KpiTile');
+    assert.equal(KpiTile({ label: 'Rows', value: '14' }).props.style.background, 'none');
+    assert.equal(KpiTile({ label: 'Rows', value: '14', onOpen() {} }).props.style.background, 'var(--elevated)');
+  });
+  test('the views of a list are words over one line; a sort stays as pills', () => {
+    const Capsule = load('actions/Capsule.jsx', 'Capsule');
+    const open = Capsule({ line: true, selected: true, children: ['All'] });
+    assert.equal(open.props.style.boxShadow, 'inset 0 -2px 0 var(--content-primary)');
+    assert.equal(open.props['aria-pressed'], true);
+    assert.equal(Capsule({ selected: true, children: ['Newest'] }).props.style.borderRadius, 'var(--radius-max)');
+  });
+  test('a small button has the field corner, and the signed-out pages and top bar keep their pills', () => {
+    assert.match(read('components/actions/Button.jsx'), /small: {2}\{ h: 36, r: 'var\(--radius-control\)'/);
+    for (const f of ['AppShell', 'AuthShell']) assert.match(read(`components/navigation/${f}.jsx`), /'--radius-control': 'var\(--radius-max\)'/);
+  });
+  test('every signed-in field is drawn alike; the signed-out size keeps its own', () => {
+    for (const f of ['SearchField', 'RecordSearch']) assert.match(read(`components/inputs/${f}.jsx`), /FOCUS_RING/);
+    assert.match(read('components/inputs/Field.jsx'), /large \? 48 : 36/);
+  });
+  test('every component file is in the loader, after what it composes', () => {
+    const files = JSON.parse(read('components/_loader.js').match(/var FILES = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+    const on = (d) => readdirSync(new URL(`../project/components/${d}`, import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => `${d}/${f}`);
+    assert.deepEqual(['actions', 'core', 'data', 'feedback', 'inputs', 'navigation', 'records'].flatMap(on).filter((f) => !files.includes(f)), []);
+    for (const f of ['SearchField', 'RecordSearch']) assert.ok(files.indexOf('inputs/Field.jsx') < files.indexOf(`inputs/${f}.jsx`), f);
+  });
+  test('no signed-in part is set in the condensed face', () => {
+    for (const f of ['data/Card', 'data/DataTable', 'data/Figure', 'data/KpiTile', 'data/ChartCard', 'records/ActionPanel', 'records/CalculationDetails', 'records/ImportPreview', 'records/PermitHeadroom', 'records/ReconcilePanel', 'records/RecordHighlights', 'navigation/Tabs', 'feedback/SeverityTag']) {
+      assert.doesNotMatch(read(`components/${f}.jsx`), /\d-condensed/, f);
+    }
+  });
+});

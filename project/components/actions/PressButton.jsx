@@ -11,7 +11,7 @@ const KIND = {
 };
 
 /** 3D press button: a face on a 4px edge that sinks on press. Outline (white) or filled (primary / commodity / critical).
-    kind="figure" matches the reference outcome button (60px, body-3-strong); pass condensed for a heading-3-condensed figure. */
+    kind="figure" matches the reference outcome button (60px, body-3-strong); pass condensed for a heading-3 figure. */
 export function PressButton({ kind = 'figure', variant = 'outline', selected = false, condensed = false, commodityColor, loading = false, disabled = false, fullWidth = false, icon, text, onClick, children, style, ...rest }) {
   const k = KIND[kind] || KIND.figure;
   const inert = disabled || loading;
@@ -37,8 +37,8 @@ export function PressButton({ kind = 'figure', variant = 'outline', selected = f
       style={{ position: 'relative', display: fullWidth ? 'flex' : 'inline-flex', width: fullWidth ? '100%' : undefined, minWidth: k.minW || undefined, height: k.h, padding: '0 0 4px', boxSizing: 'border-box', border: 0, background: edge, borderRadius: k.r, cursor: inert ? (loading ? 'progress' : 'not-allowed') : 'pointer', outline: 'none', userSelect: 'none', color: fg,
         boxShadow: [!filled && !disabled ? 'inset 0 0 0 1px var(--border-light)' : null, kind === 'large' && !disabled ? 'var(--shadow-strong)' : null, focusVisible && !inert ? `0 0 0 4px color-mix(in srgb, ${ringColor} 25%, transparent)` : null, selected && !filled ? '0 0 0 1px var(--border)' : null].filter(Boolean).join(', ') || 'none', ...style }} {...rest}>
       <span style={{ position: 'relative', display: 'flex', width: '100%', height: k.h - 4, boxSizing: 'border-box', borderRadius: k.r, background: face, boxShadow: !filled && !disabled ? 'inset 0 0 0 1px var(--border-light)' : 'none',
-        alignItems: 'center', justifyContent: 'center', gap: 4, paddingInline: px, font: cond ? 'var(--font-heading-3-condensed)' : k.font, letterSpacing: cond ? 'var(--heading-3-condensed-tracking)' : k.ls,
-        fontStretch: cond ? '75%' : undefined, textTransform: cond ? 'uppercase' : undefined, fontFeatureSettings: cond ? 'var(--features-condensed-display)' : 'var(--features-text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
+        alignItems: 'center', justifyContent: 'center', gap: 4, paddingInline: px, font: cond ? 'var(--font-heading-3)' : k.font, letterSpacing: cond ? 'var(--heading-3-tracking)' : k.ls,
+        fontFeatureSettings: cond ? 'var(--features-heading)' : 'var(--features-text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
         transform: pressed ? 'translateY(4px)' : 'translateY(0)',
         transition: reduced ? 'background var(--dur-default) var(--ease-default)' : `transform ${pressed ? 'var(--dur-press-down)' : 'var(--dur-press-up)'} ease-in-out, background var(--dur-default) var(--ease-default)` }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: kind === 'figure' && !cond ? '0 8px' : undefined, ...swap(!loading) }}>

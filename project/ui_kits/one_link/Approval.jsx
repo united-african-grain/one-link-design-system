@@ -19,9 +19,9 @@ export function Approval({ mobile = false, state, onOpen }) {
 
   const figures = (
     <FigureStrip cells={[
-      <Figure label="blended margin" value="K148,500" size="heading-2-condensed" delta="3.8%" deltaDirection="down" deltaSuffix=" vs 5.1% blended, 30d" />,
-      <Figure label="terms" value="pay 7d / receive 30d" size="heading-3-condensed" derivation="policy is 14d receive" />,
-      <Figure label="coverage" value="firm 600 · declared 300" size="heading-3-condensed" derivation="short 0 ~declared" />,
+      <Figure label="Blended margin" value="K148,500" size="heading-2" delta="3.8%" deltaDirection="down" deltaSuffix=" vs 5.1% blended, 30d" />,
+      <Figure label="Terms" value="pay 7d / receive 30d" size="heading-3" derivation="policy is 14d receive" />,
+      <Figure label="Coverage" value="firm 600 · declared 300" size="heading-3" derivation="short 0 ~declared" />,
     ]} />
   );
 

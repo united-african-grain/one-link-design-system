@@ -22,7 +22,7 @@ export function Weighbridge({ state = 'default', mobile = false }) {
 
   const attention = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <SectionLabel>needs attention</SectionLabel>
+      <SectionLabel>Needs attention</SectionLabel>
       <Card style={{ background: 'var(--warning-subtle)', boxShadow: 'none' }} title="WBT10001606 · SUNRISE GRAIN" meta={['Moses', 'BLX2290ZM']}
         headerRight={<Button size="xsmall" variant="primary">Complete</Button>}>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}><ReadinessChip kind="weighed-in-only" /><Text variant="body-3" tone="secondary">weighed in 11/05 · never weighed out → no net</Text></div>
@@ -32,7 +32,7 @@ export function Weighbridge({ state = 'default', mobile = false }) {
 
   const ready = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <SectionLabel>ready for a GRN</SectionLabel>
+      <SectionLabel>Ready for a GRN</SectionLabel>
       {empty ? <Card><EmptyState tone="neutral" icon="clock" title="No tickets waiting" meta="Next batch lands when the feed runs" /></Card> : (
         <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', gap: 16 }}>
           {TICKETS.map((t) => (
@@ -49,11 +49,11 @@ export function Weighbridge({ state = 'default', mobile = false }) {
 
   const rail = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <SectionLabel>today</SectionLabel>
+      <SectionLabel>Today</SectionLabel>
       <Card padding={4}>
-        <RailRow subject="14 tickets in the last batch" context="2m ago" status={<StatusMark kind="clean" size="body-4" label="Synced" />} style={{ padding: '10px 12px' }} />
-        <RailRow subject="3 ready for a GRN" context="Northstar Commodities · Kalulu" right={<Button size="xsmall" variant="ghost">Open</Button>} style={{ padding: '10px 12px' }} />
-        <RailRow subject="1 problematic" context="never weighed out" status={<StatusMark kind="attention" size="body-4" />} style={{ padding: '10px 12px' }} />
+        <RailRow subject="14 tickets in the last batch" context="2m ago" status={<StatusMark kind="clean" size="body-4" label="Synced" />} style={{ padding: '10px 0' }} />
+        <RailRow subject="3 ready for a GRN" context="Northstar Commodities · Kalulu" right={<Button size="xsmall" variant="ghost">Open</Button>} style={{ padding: '10px 0' }} />
+        <RailRow subject="1 problematic" context="never weighed out" status={<StatusMark kind="attention" size="body-4" />} style={{ padding: '10px 0' }} />
       </Card>
     </div>
   );
@@ -118,16 +118,16 @@ export function GradingDispute({ mobile = false, state }) {
     </Card>
   );
   const figures = <FigureStrip cells={[
-    <Figure label="claimed" value="30.00" unit="t" size="heading-2-condensed" />,
-    <Figure label="booked" value="29.70" unit="t" size="heading-2-condensed" />,
-    <Figure label="in dispute" value="0.32" unit="t" size="heading-2-condensed" derivation="K2,176 at gate price" valueColor="var(--warning-strong)" />,
+    <Figure label="Claimed" value="30.00" unit="t" size="heading-2" />,
+    <Figure label="Booked" value="29.70" unit="t" size="heading-2" />,
+    <Figure label="In dispute" value="0.32" unit="t" size="heading-2" derivation="K2,176 at gate price" valueColor="var(--warning-strong)" />,
   ]} />;
   const pack = (
     <Card title="Our evidence pack" meta={['Spec version v4', 'Assessor P. Zulu']}>
       <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'repeat(3, minmax(0,1fr))', gap: 16 }}>
-        <Figure label="weighed in" value="30.02" unit="t" size="heading-3-condensed" />
-        <Figure label="deduction" value="0.32" unit="t" size="heading-3-condensed" derivation="1.05% of weighed" />
-        <Figure label="applied" value="29.70" unit="t" size="heading-3-condensed" />
+        <Figure label="Weighed in" value="30.02" unit="t" size="heading-3" />
+        <Figure label="Deduction" value="0.32" unit="t" size="heading-3" derivation="1.05% of weighed" />
+        <Figure label="Applied" value="29.70" unit="t" size="heading-3" />
       </div>
       <DataTable rows={rows} columns={[{ key: 'p', label: 'Parameter' }, { key: 'reading', label: 'Reading', align: 'right' }, { key: 'limit', label: 'Limit', align: 'right' }, { key: 'status', label: 'Status', align: 'right', render: (r) => <StatusMark kind={r.status} size="body-4" /> }]} />
       <Text variant="body-4" tone="tertiary">Spec version v4 · Assessor P. Zulu · Instrument GAC2500 #DJ-114 · Calibrated 2026-06-14 · Reading taken 19:16</Text>

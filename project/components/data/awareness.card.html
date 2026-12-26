@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { KpiTile, kpiTiles, CalculationDetails, NotSet, DataTable, RefCell, CommodityMarker, Card, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const RATE = [{ label: 'Exchange rate', value: 'ZMW 25.00 per USD' }, { label: 'Rates as of', value: '26 Sep 2026' }];
 const NO_RATE = [{ label: 'Exchange rate', value: <NotSet /> }, { label: 'Setting', value: 'Exchange rate source' }, { label: 'Setting owner', value: 'Owner' }];
 const sites = [

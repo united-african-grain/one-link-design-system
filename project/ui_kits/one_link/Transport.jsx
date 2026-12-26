@@ -44,7 +44,7 @@ function TpTile({ label, value, unit, note }) {
   return (
     <Card interactive onClick={() => {}} padding={16}>
       <span data-figure-link="" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <Figure label={label} value={value} unit={unit} size="heading-1-condensed" derivation={note} />
+        <Figure label={label} value={value} unit={unit} size="heading-1" derivation={note} />
       </span>
     </Card>
   );

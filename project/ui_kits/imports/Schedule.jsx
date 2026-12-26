@@ -223,7 +223,7 @@ export function OperationsHome({ state = 'With items', onOpen }) {
   const show = (card) => !filter || filter === card;
   const head = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <Text as="h1" variant="heading-2" strong style={{ margin: 0 }}>Home</Text>
+      <Text as="h1" variant="page-title" style={{ margin: 0 }}>Home</Text>
       <HmRefreshed stale={stale} time={stale ? IM_STALE_AS_OF : IM_AS_OF} />
     </div>
   );
@@ -280,7 +280,7 @@ export function OperationsHome({ state = 'With items', onOpen }) {
       {exceptions.map((r) => (
         <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen(r.id)}>{r.title}</HmLink>} context={r.record}
           right={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><Text variant="body-3" strong tabular>USD {r.value}</Text><Text variant="body-4" tone="secondary">Value at risk</Text></span>}
-          style={{ padding: '10px 16px', boxShadow: 'inset 0 1px 0 var(--border-light)' }} />
+          style={{ padding: '10px 0', boxShadow: 'inset 0 1px 0 var(--border-light)' }} />
       ))}
     </HmCard>
   );
@@ -392,7 +392,7 @@ export function ImportSchedule({ state = 'By mill', onOpen }) {
       {groups.map((g) => (
         <Card key={g.key} gap={12} title={g.title} padding={16}>
           <ImGroupFacts legs={g.legs} mill={g.mill} />
-          <div style={{ margin: '0 -16px -16px' }}><ImLegTable legs={g.legs} byPort={byPort} onOpen={onOpen} /></div>
+          <div style={{ margin: 0 }}><ImLegTable legs={g.legs} byPort={byPort} onOpen={onOpen} /></div>
         </Card>
       ))}
     </Sections>

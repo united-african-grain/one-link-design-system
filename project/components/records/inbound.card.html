@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { RunningSum, ThreeWayReconcile, DecisionActions, TransitResidue, Card, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 function Demo(){
   return <div className="col">
     {L('Running sum: the lines total against the ticket net (exact, within, beyond)')}

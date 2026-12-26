@@ -48,7 +48,7 @@ function SkTile({ label, value, note, onOpen }) {
   return (
     <Card interactive onClick={onOpen} padding={16}>
       <span data-figure-link="" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <Figure label={label} value={value} unit="t" size="heading-1-condensed" derivation={note} />
+        <Figure label={label} value={value} unit="t" size="heading-1" derivation={note} />
       </span>
     </Card>
   );
@@ -114,9 +114,9 @@ export function StockPosition({ state = 'Position' }) {
   );
   const rail = <>
     <Card gap={8} title={<>Exceptions <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>2</Count></span></>} headerRight={<Button variant="ghost" size="xsmall">View all</Button>}>
-      <div style={{ margin: '0 -16px -16px' }}>
-        <RailRow subject={<RefCell>Leg past clearing window</RefCell>} context="LEG-5088, Urea 20 kg, 10.000 t, 9 days on the road" status={<ExceptionStatus status="open" />} style={{ padding: '10px 16px' }} />
-        <RailRow subject={<RefCell>Stock count variance</RefCell>} context="B2, Foliar Feed 10 L, 0.65% against 0.20%" status={<ExceptionStatus status="open" />} style={{ padding: '10px 16px' }} />
+      <div style={{ margin: 0 }}>
+        <RailRow subject={<RefCell>Leg past clearing window</RefCell>} context="LEG-5088, Urea 20 kg, 10.000 t, 9 days on the road" status={<ExceptionStatus status="open" />} style={{ padding: '10px 0' }} />
+        <RailRow subject={<RefCell>Stock count variance</RefCell>} context="B2, Foliar Feed 10 L, 0.65% against 0.20%" status={<ExceptionStatus status="open" />} style={{ padding: '10px 0' }} />
       </div>
     </Card>
     <WbTable title="Today" columns={[{ key: 'record', label: 'Record', render: (r) => <RefCell>{r.record}</RefCell> }, { key: 'count', label: 'Count', width: '70px', align: 'right' }]}

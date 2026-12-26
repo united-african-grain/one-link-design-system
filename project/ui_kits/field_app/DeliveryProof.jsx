@@ -12,7 +12,7 @@ export function DeliveryProof({ offline = false }) {
       {offline ? <Banner tone="warning" icon="clock" title="No signal">{queued ? '1 waiting to send' : 'you can still capture everything'}</Banner> : null}
       <Segmented fullWidth options={['Photo', 'Sign', 'Send']} value={step} onChange={setStep} />
       {step === 'Photo' ? (
-        <Card gap={16}>
+        <Card boxed gap={16}>
           <div style={{ height: 196, borderRadius: 'var(--radius-md)', background: 'var(--grouped-elevated)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', padding: 16 }}>
             <Icon name="camera" size={24} stroke={1.75} color="var(--content-secondary-solid)" />
             <Text variant="body-2" strong>Photograph the signed note</Text>
@@ -22,12 +22,12 @@ export function DeliveryProof({ offline = false }) {
           <SummaryList items={[{ label: 'Commodity', value: 'White maize' }, { label: 'Booked', value: '28.20 t' }, { label: 'Destination', value: 'Kafue Road, Lusaka' }]} />
         </Card>
       ) : step === 'Sign' ? (
-        <Card gap={16}>
+        <Card boxed gap={16}>
           <div style={{ height: 196, borderRadius: 'var(--radius-md)', background: 'var(--grouped-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Text variant="body-3" tone="secondary">Sign in the box</Text></div>
           <Text variant="body-4" tone="tertiary" style={{ textAlign: 'center' }}>The receiver signs once. The photo stays attached either way.</Text>
         </Card>
       ) : (
-        <Card gap={16}>
+        <Card boxed gap={16}>
           <div style={{ display: 'flex', gap: 12 }}><EvidenceTile caption="photo-ld10000025-note" time="14:41" /><EvidenceTile kind="document" caption="signature-ld10000025" /></div>
           {queued ? <Banner tone="warning" icon="refresh-cw" title="1 waiting to send">Will send when signal returns</Banner> : <Banner tone="success" title="Sent">the office has your proof</Banner>}
         </Card>

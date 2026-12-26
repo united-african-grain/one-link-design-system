@@ -555,13 +555,13 @@ describe('[M5.DS.01] KpiTile and DataTable expand', () => {
     assert.match(header.props.style.gridTemplateColumns, /^minmax\(0,1fr\)$/, 'the grid is unchanged');
   });
 
-  test('[M5.DS.01] Calculation details draws a state in the figure\'s place in its own words, a figure in the condensed face', () => {
+  test('[M5.DS.01] Calculation details draws a state in the figure\'s place in its own words, a figure as a heading', () => {
     const { CalculationDetails } = loadComponent('records/CalculationDetails.jsx', ['CalculationDetails'], { usePrefersReducedMotion: () => false, useEffect: () => {} });
     const notSet = { type: 'NotSet', props: {}, children: [] };
     const withState = tree(CalculationDetails({ name: 'Total exposure', value: notSet }));
-    assert.ok(withState.some((n) => n.type === 'span' && n.children.includes(notSet) && !/condensed/.test(JSON.stringify(n.props.style || {}))));
+    assert.ok(withState.some((n) => n.type === 'span' && n.children.includes(notSet) && !/heading-2/.test(JSON.stringify(n.props.style || {}))));
     const withFigure = tree(CalculationDetails({ name: 'Total exposure', value: 'USD 2,657,660' }));
-    assert.ok(withFigure.some((n) => n.type === 'span' && n.children.includes('USD 2,657,660') && /condensed/.test(JSON.stringify(n.props.style || {}))));
+    assert.ok(withFigure.some((n) => n.type === 'span' && n.children.includes('USD 2,657,660') && /heading-2/.test(JSON.stringify(n.props.style || {}))));
   });
 
   test('[M5.DS.01] the new component parts have their types, usage notes and a live example', () => {

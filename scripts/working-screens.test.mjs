@@ -355,7 +355,7 @@ describe('[M5.DS.02] the kit details corrected at source', () => {
     assert.equal(panel.total.label, 'Short (MT)');
     assert.equal(findAll(draw(kit, 'Coverage', 'Board'), 'CalculationDetails').length, 0, 'it opens from the short figure');
     const figures = findAll(tree, 'Figure').map((f) => f.props.label);
-    assert.ok(figures.includes('could cover') && figures.includes('short') && figures.indexOf('could cover') !== figures.indexOf('short'), 'Could cover is its own figure');
+    assert.ok(figures.includes('Could cover') && figures.includes('Short') && figures.indexOf('Could cover') !== figures.indexOf('Short'), 'Could cover is its own figure');
     assert.ok(findAll(tree, 'ShareBar').some((b) => b.props.declared > 0), 'declared supply is drawn as the dashed overlay');
     assert.doesNotMatch(SRC.coverage, /target\s*[−-]\s*firm\s*[−-]\s*declared/i);
     assert.match(SRC.coverage, /Short = sold minus firm secured/);

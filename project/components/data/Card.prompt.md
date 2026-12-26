@@ -15,3 +15,5 @@ A list row whose second line is a sentence (Setup Home's Pending approval and Us
     trailing={<StatusMark kind="pending" label="Pending approval" size="body-4" />} />
 </Card>
 ```
+
+A card is a section of the page and has no box: its title sits over a line and its content starts on the title's edge. `interactive` keeps the box, because the whole card is pressed. `padding` and `gap` around the edge apply to an interactive card only. Never put a box round a section.

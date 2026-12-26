@@ -12,6 +12,8 @@ export interface CardProps {
   commodityColor2?: string;
   /** Hover/press effects on. */
   interactive?: boolean;
+  /** Keeps the box on a card that is not pressed: the phone app only. */
+  boxed?: boolean;
   /** Closed/complete record: title quaternary. */
   closed?: boolean;
   padding?: number;

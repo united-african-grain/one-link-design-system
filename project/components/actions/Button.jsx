@@ -4,7 +4,7 @@ import { useInteraction, usePrefersReducedMotion } from '../core/Interaction.jsx
 
 const SIZES = {
   xsmall: { h: 32, r: 'var(--radius-xs)', px: 12, font: 'var(--font-body-3-strong)', ls: 'var(--body-3-tracking)' },
-  small:  { h: 36, r: 'var(--radius-max)', px: 14, font: 'var(--font-body-3-strong)', ls: 'var(--body-3-tracking)' },
+  small:  { h: 36, r: 'var(--radius-control)', px: 14, font: 'var(--font-body-3-strong)', ls: 'var(--body-3-tracking)' },
   medium: { h: 40, r: 'var(--radius-sm)', px: 16, font: 'var(--font-body-3-strong)', ls: 'var(--body-3-tracking)' },
   large:  { h: 48, r: 'var(--radius-sm-h)', px: 20, font: 'var(--font-body-2-strong)', ls: 'var(--body-2-tracking)' },
 };
@@ -36,7 +36,7 @@ export function Button({ variant = 'primary', size = 'medium', icon, iconRight, 
   else if (hover && !loading) bg = f.filled ? `color-mix(in srgb, #ffffff 10%, ${f.bg})` : (f.bg === 'transparent' ? 'var(--hover-overlay-darker)' : `color-mix(in srgb, #000000 5%, ${f.bg})`);
   const fg = disabled ? 'var(--content-tertiary)' : f.fg;
   const ringColor = f.filled ? f.bg : (f.ring || 'var(--buttons-primary)');
-  const shadow = [f.outline && !disabled ? 'inset 0 0 0 1px var(--border-light)' : null, focus && !inert ? `0 0 0 4px color-mix(in srgb, ${ringColor} 25%, transparent)` : null].filter(Boolean).join(', ') || 'none';
+  const shadow = [f.outline && !disabled ? 'inset 0 0 0 1px var(--ol-button-line, var(--border))' : null, focus && !inert ? `0 0 0 4px color-mix(in srgb, ${ringColor} 25%, transparent)` : null].filter(Boolean).join(', ') || 'none';
   const iconSize = 20;
   return (
     <button type={type} disabled={disabled} aria-busy={loading || undefined} onClick={inert ? undefined : onClick}

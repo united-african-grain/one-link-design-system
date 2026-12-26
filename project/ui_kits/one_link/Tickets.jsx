@@ -98,7 +98,7 @@ function WbTable({ title, count, objects, action, columns: given, rows }) {
   const min = columns.reduce((n, c) => n + (c.width && /px$/.test(c.width) ? parseInt(c.width, 10) : 160), 0);
   const table = rows.length ? <DataTable rowKey="id" columns={columns} rows={rows} minWidth={min} /> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '16px 0 8px' }} />;
   if (!title) return <Card padding={rows.length ? 4 : 16}>{table}</Card>;
-  return <Card gap={8} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>} headerRight={action}>{rows.length ? <div style={{ margin: '0 -16px -16px' }}>{table}</div> : table}</Card>;
+  return <Card gap={8} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>} headerRight={action}>{rows.length ? <div style={{ margin: 0 }}>{table}</div> : table}</Card>;
 }
 
 /** A total row's cell: strong, so the Total row reads apart from the rows above it (UX-26). */
@@ -362,7 +362,7 @@ export function ScannedSlip({ state = 'Read clearly' }) {
       {reading ? <div aria-busy="true" style={{ display: 'flex', justifyContent: 'center', padding: '48px 0', color: 'var(--content-secondary)' }}><Icon name="loader-circle" size={24} stroke={1.75} spin /></div>
         : pending ? null
         : failed ? <Banner tone="error">Reading failed. Take the photo again.</Banner>
-        : <div style={{ margin: '0 -16px' }}><FieldCheck fields={fields} onChange={change} evidence={SLIP_PRINT} disabled={confirming || second} /></div>}
+        : <div style={{ margin: 0 }}><FieldCheck fields={fields} onChange={change} evidence={SLIP_PRINT} disabled={confirming || second} /></div>}
       {netNote ? (
         <Field label="Note" required hint="Printed net 32.120 t. Gross minus tare 32.020 t.">
           <Input multiline placeholder="Why the printed net differs" />
@@ -478,9 +478,9 @@ export function FeedHealth({ state = 'Connected' }) {
         <WbFacts min={160} fields={[['Weight source', 'Weighbridge'], ['Connection status', <ConnectionStatus status={state} />], ['Last ticket', offline ? '26 Sep 2026, 09:04 CAT' : '26 Sep 2026, 09:12 CAT'], ['Last batch', offline ? '26 Sep 2026, 09:10 CAT' : delayed ? '26 Sep 2026, 08:40 CAT' : '26 Sep 2026, 09:14 CAT']]} />
       </Card>
       <FigureStrip cells={[
-        <Figure label="Imported today" value="14" size="heading-2-condensed" />,
-        <Figure label="Duplicate" value="1" size="heading-2-condensed" />,
-        <Figure label="Failed" value={offline ? '2' : '1'} size="heading-2-condensed" />,
+        <Figure label="Imported today" value="14" size="heading-2" />,
+        <Figure label="Duplicate" value="1" size="heading-2" />,
+        <Figure label="Failed" value={offline ? '2' : '1'} size="heading-2" />,
       ]} />
     </Sections>
   );

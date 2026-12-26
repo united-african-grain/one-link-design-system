@@ -122,7 +122,7 @@ export function AmendmentConfirm({ state = 'Confirm' }) {
           ...(pending ? [{ label: 'Waiting for', value: 'T. Mwila' }] : [])]} />
       {pending ? (
         <HmCard title="Items to approve" count={1} objects="items">
-          <RailRow subject={<HmLink>Amendment, SYN4702-A</HmLink>} context="Price from USD 250.00 to USD 256.00 per t, from 01 Nov 2026; 12 delivered loads keep USD 250.00 per t" right={<TwStatus status="pending" />} style={{ padding: '10px 16px' }} />
+          <RailRow subject={<HmLink>Amendment, SYN4702-A</HmLink>} context="Price from USD 250.00 to USD 256.00 per t, from 01 Nov 2026; 12 delivered loads keep USD 250.00 per t" right={<TwStatus status="pending" />} style={{ padding: '10px 0' }} />
         </HmCard>
       ) : null}
       <Card title="Contract information" padding={16}>
@@ -133,7 +133,7 @@ export function AmendmentConfirm({ state = 'Confirm' }) {
           footer={<><Button variant="ghost" size="small" disabled={busy}>Cancel</Button><Button size="small" loading={busy} disabled={!reason}>Submit for approval</Button></>}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <span>Price changes from USD 250.00 per t to USD 256.00 per t. These 12 delivered loads keep USD 250.00 per t.</span>
-            <div style={{ margin: '0 -16px', maxHeight: 220, overflowY: 'auto', overflowX: 'hidden' }}>
+            <div style={{ margin: 0, maxHeight: 220, overflowY: 'auto', overflowX: 'hidden' }}>
               <HmTable rows={TW_AFFECTED_LOADS} columns={[
                 { key: 'truck', label: 'Truck', width: '84px' }, { key: 'grn', label: 'Goods received note', width: '156px' },
                 { key: 'date', label: 'Delivered', width: '100px', tabular: true }, { key: 'weight', label: 'Weight (t)', width: '80px', align: 'right' },

@@ -42,3 +42,5 @@ export function DataTable<Row = any>(props: DataTableProps<Row>): JSX.Element;
 export function RestrictedCell(props: { tooltip?: string }): JSX.Element;
 export function DerivedCell(props: { children: React.ReactNode; rows?: Array<{ label: React.ReactNode; value: React.ReactNode; total?: boolean }> }): JSX.Element;
 export function RefCell(props: { children: React.ReactNode; href?: string; onOpen?: () => void }): JSX.Element;
+/** A figure that opens its working: dark with a fine underline. */
+export function FigureCell(props: { children: React.ReactNode; onOpen?: () => void }): JSX.Element;

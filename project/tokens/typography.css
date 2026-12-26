@@ -35,6 +35,7 @@
   --font-display-1: 520 80px/84px var(--font-text);
   --font-display-4: 600 40px/44px var(--font-text);
   --font-heading-1: 600 32px/36px var(--font-text);
+  --font-page-title: 600 28px/34px var(--font-text); --page-title-tracking: -0.6px; /* the one title of a signed-in page */
   --font-heading-2: 540 24px/28px var(--font-text);
   --font-heading-2-strong: 600 24px/28px var(--font-text);
   --font-heading-3: 540 20px/24px var(--font-text);

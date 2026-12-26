@@ -213,7 +213,7 @@ describe('[M2.DS.01] weighbridge continuity screens', () => {
   test('[M2.DS.01] text in the new tables wraps and is never cut mid-word', () => {
     const table = read(join(COMPONENTS, 'data/DataTable.jsx'));
     assert.match(table, /const fit = c\.wrap \? \{ padding: '8px 12px', overflow: 'visible', whiteSpace: 'normal'/, 'a wrapping column lets its text run onto more lines');
-    assert.match(table, /height: wraps \? undefined : 48, minHeight: 48/, 'and its rows grow');
+    assert.match(table, /height: wraps \? undefined : 44, minHeight: 44/, 'and its rows grow');
     assert.match(tickets, /const columns = given\.map\(\(c\) => \(\{ wrap: c\.align !== 'right', width: c\.width \|\| 'minmax\(160px, 1fr\)', \.\.\.c \}\)\);/, 'every kit table wraps its wording');
     const list = read(join(COMPONENTS, 'records/ExceptionList.jsx'));
     for (const key of ['type', 'title', 'record', 'owner']) assert.match(list, new RegExp(`key: '${key}'[^}]*wrap: true`), `${key} wraps`);

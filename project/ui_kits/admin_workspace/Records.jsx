@@ -217,7 +217,7 @@ export function OperatingCalendar({ state = 'Week' }) {
       <SetupHead title="Operating calendar, Chisamba Shed" right={<Button size="small">Add closed day</Button>} />
       {added ? <Banner tone="success">Closed day added: 18 Oct 2026, Annual stock count.</Banner> : null}
       <Card title="Opening hours (CAT)" gap={8}>
-        <div style={{ margin: '0 -16px -16px' }}>
+        <div style={{ margin: 0 }}>
           <SetupTable rowKey="day" columns={[{ key: 'day', label: 'Day' }, { key: 'opens', label: 'Opens', width: '120px', tabular: true }, { key: 'closes', label: 'Closes', width: '120px', tabular: true }, { key: 'note', label: 'Note', width: '140px' }]}
             rows={days.map(([day, opens, closes]) => ({ day, opens, closes, note: opens ? '' : 'Closed' }))} />
         </div>
@@ -443,7 +443,7 @@ function TradeSheetPreview({ state }) {
       {state === 'Confirm amendment' || state === 'Confirming amendment' ? (
         <Dialog title="Confirm 1 amendment" width={480} sheet={narrow}
           footer={<><Button variant="ghost" size="small" disabled={state === 'Confirming amendment'}>Cancel</Button><Button size="small" loading={state === 'Confirming amendment'}>Confirm</Button></>}>
-          <div style={{ margin: '0 -8px' }}>
+          <div style={{ margin: 0 }}>
             <SetupTable rowKey="id" columns={[{ key: 'field', label: 'Field', wrap: true }, { key: 'old', label: 'Old value', width: '96px', align: 'right', tabular: true }, { key: 'next', label: 'New value', width: '96px', align: 'right', tabular: true }]}
               rows={[{ id: 'a1', field: 'SYN4702-C, Contracted (t)', old: '150.000', next: '180.000' }]} />
           </div>

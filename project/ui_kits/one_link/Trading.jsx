@@ -200,7 +200,7 @@ export function CoverHome({ state = 'Current', onOpen }) {
     <HmCard title="Priority list" count={CV_PRIORITY.length} objects="short contracts" link="View all" onLink={() => onOpen && onOpen('priority')}>
       {CV_PRIORITY.map((r, i) => (
         <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen('priority')}>{r.id}</HmLink>} context={`${r.buyer}, short ${r.short} t`}
-          right={<Text variant="body-4" tone="secondary">{r.severity}</Text>} style={{ padding: '10px 16px', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }} />
+          right={<Text variant="body-4" tone="secondary">{r.severity}</Text>} style={{ padding: '10px 0', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }} />
       ))}
     </HmCard>
     <HmApprovalsCard rows={HM_APPROVALS.filter((a) => a.type === 'Gate price')} onOpen={onOpen} />
@@ -209,7 +209,7 @@ export function CoverHome({ state = 'Current', onOpen }) {
   // The board runs the full width of the page, as the canvas draws it; the cards below share the row with the rail.
   const board = (
     <Card gap={8} title="Coverage, wheat" headerRight={<Capsule chevron selected>Commodity: Wheat</Capsule>}>
-      <div style={{ margin: '0 -16px -16px' }}><CvBoard onShort={(row) => setCalc({ kind: 'short', row })} onOpen={onOpen} /></div>
+      <div style={{ margin: 0 }}><CvBoard onShort={(row) => setCalc({ kind: 'short', row })} onOpen={onOpen} /></div>
     </Card>
   );
   const main = <>
@@ -329,7 +329,7 @@ export function CvSupplierRow({ supplier, ack, onOpen, first }) {
   return (
     <RailRow subject={<HmLink onOpen={() => onOpen && onOpen(supplier.name)}>{supplier.name}</HmLink>} context={supplier.reason}
       right={<span data-supplier-contact style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>{contact}{alert}</span>}
-      style={{ padding: '10px 16px', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }} />
+      style={{ padding: '10px 0', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }} />
   );
 }
 

@@ -194,10 +194,10 @@ export function TradeRecord({ state = 'Details', onOpen }) {
             ]} />
           </HmCard>
           <HmCard title="Items to approve" count={1} objects="items">
-            <RailRow subject={<HmLink onOpen={() => onOpen && onOpen('amendment')}>Amendment, SYN4702-A</HmLink>} context="Price from USD 250.00 to USD 256.00 per t, from 01 Nov 2026" right={<TwStatus status="pending" />} style={{ padding: '10px 16px' }} />
+            <RailRow subject={<HmLink onOpen={() => onOpen && onOpen('amendment')}>Amendment, SYN4702-A</HmLink>} context="Price from USD 250.00 to USD 256.00 per t, from 01 Nov 2026" right={<TwStatus status="pending" />} style={{ padding: '10px 0' }} />
           </HmCard>
           <HmCard title="Exceptions" count={1} objects="exceptions">
-            <RailRow subject={<HmLink onOpen={() => onOpen && onOpen('EXC-000184')}>Delivery overdue</HmLink>} context="SYN4702-C, Lakeview Farms Ltd, 300 t" right={<ExceptionStatus status="open" />} style={{ padding: '10px 16px' }} />
+            <RailRow subject={<HmLink onOpen={() => onOpen && onOpen('EXC-000184')}>Delivery overdue</HmLink>} context="SYN4702-C, Lakeview Farms Ltd, 300 t" right={<ExceptionStatus status="open" />} style={{ padding: '10px 0' }} />
           </HmCard>
         </>
       ) : (
@@ -259,7 +259,7 @@ function TwCloseRecord({ state, dialog }) {
           ...(closed ? [{ label: 'Remaining balance', value: syn4798 ? '38 t' : '4 t' }, { label: 'Closed', value: syn4798 ? '24 Sep 2026, 15:10' : '26 Sep 2026, 09:12' }] : [])]} />
       {closed ? null : (
         <HmCard title="Exceptions" count={1} objects="exceptions">
-          <RailRow subject={<HmLink>Close suggested</HmLink>} context="Every leg and the sale delivered within the 1.0% leg completion tolerance" right={<ExceptionStatus status="open" />} style={{ padding: '10px 16px' }} />
+          <RailRow subject={<HmLink>Close suggested</HmLink>} context="Every leg and the sale delivered within the 1.0% leg completion tolerance" right={<ExceptionStatus status="open" />} style={{ padding: '10px 0' }} />
         </HmCard>
       )}
       {closed ? (
@@ -287,7 +287,7 @@ export function CloseTrade({ state = 'Close' }) {
       footer={<><Button variant="ghost" size="small" disabled={busy}>Cancel</Button><Button size="small" loading={busy} disabled={!reason}>Close</Button></>}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <span>4 t is left on the legs and is recorded as closed with balance.</span>
-        <div style={{ margin: '0 -16px' }}><TwClosingLegs rows={TW_790_LEGS} compact /></div>
+        <div style={{ margin: 0 }}><TwClosingLegs rows={TW_790_LEGS} compact /></div>
         <Field label="Reason" required><Input multiline disabled={busy} defaultValue={reason} /></Field>
       </div>
     </Dialog>
@@ -376,7 +376,7 @@ export function GenerateContracts({ state = 'Approved', onOpen }) {
           footer={<><Button variant="ghost" size="small" disabled={state === 'Generating'}>Cancel</Button><Button size="small" loading={state === 'Generating'}>Generate contracts</Button></>}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <span>Under the reserved sale reference SYN4810, from approved version 2. Each contract starts as a draft.</span>
-            <div style={{ margin: '0 -16px' }}>
+            <div style={{ margin: 0 }}>
               <HmTable rows={TW_GENERATED} columns={[
                 { key: 'id', label: 'Contract', width: '110px' }, { key: 'kind', label: 'Kind', width: '90px' },
                 { key: 'cp', label: 'Counterparty', width: 'minmax(150px, 1fr)', wrap: true }, { key: 'quantity', label: 'Quantity (t)', width: '104px', align: 'right' },

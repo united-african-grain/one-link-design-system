@@ -92,7 +92,7 @@ export function useStSheet() { return !useMinWidth(768); }
 export function StCard({ title, count, meta, children }) {
   return (
     <Card gap={8} meta={meta ? [meta] : undefined} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>}>
-      <div style={{ margin: '0 -16px -16px' }}>{children}</div>
+      <div style={{ margin: 0 }}>{children}</div>
     </Card>
   );
 }

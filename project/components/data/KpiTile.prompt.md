@@ -9,3 +9,5 @@ Use `KpiTile` for a Home's headline figures (map UX-08): at most four, each open
   ])}
 </div>
 ```
+
+A tile that opens keeps its box. One with no `onOpen` is a figure with a line at its side.

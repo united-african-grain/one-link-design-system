@@ -4,6 +4,7 @@
   --radius-3xs: 6px;
   --radius-2xs: 8px;   /* quantity chips, selected segment */
   --radius-xs: 10px;   /* 32px buttons, stepper */
+  --radius-control: var(--radius-xs); /* small buttons beside fields; the signed-out pages and the top bar set it to --radius-max */
   --radius-sm: 12px;   /* 40px buttons, figure buttons, search, segmented track */
   --radius-sm-h: 14px; /* 48px buttons */
   --radius-md: 16px;   /* hover rows, tiles, banners, popovers */

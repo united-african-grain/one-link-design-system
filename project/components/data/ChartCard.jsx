@@ -75,7 +75,7 @@ export function ChartCard({ title, ranges, range, onRange, series = OL_CHART_NON
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: end.color, boxShadow: `0 0 0 4px color-mix(in srgb, ${end.color} 25%, transparent)`, flex: 'none', transform: 'translateX(4px)' }} />
             <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1, transform: 'translateY(-22px)', whiteSpace: 'nowrap', order: -1 }}>
               {end.name ? <span style={textStyle('caption-1', { strong: true, color: end.color })}>{end.name}</span> : null}
-              <span style={textStyle('heading-3-condensed', { color: end.color })}>{end.value}</span>
+              <span style={textStyle('heading-3', { color: end.color })}>{end.value}</span>
             </span>
           </div>
         ) : null}

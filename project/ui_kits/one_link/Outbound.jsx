@@ -238,7 +238,7 @@ export function NewLoadingOrder({ state = 'Within maximum' }) {
             </InFields>
           </Card>
           <Card gap={8} title={obCounted('Lines', lines.length)}>
-            <div style={{ margin: '0 -16px' }}>
+            <div style={{ margin: 0 }}>
               <DataTable rowKey="id" minWidth={narrow ? 760 : 700} rows={[...lines, { id: 'total', total: true, commodity: 'Total', quantity: total }]} columns={[
                 { key: 'commodity', label: 'Commodity', width: 'minmax(120px, 1fr)', render: (r) => (r.total ? <Text variant="body-3" strong>Total</Text> : <CommodityMarker commodity="wheat">{r.commodity}</CommodityMarker>) },
                 { key: 'grade', label: 'Grade', width: '100px' },
@@ -287,7 +287,7 @@ export function NewLoadingOrder({ state = 'Within maximum' }) {
           </InFields>
         </Card>
         <Card gap={8} title={obCounted('Lines', lines.length)}>
-          <div style={{ margin: '0 -16px' }}>
+          <div style={{ margin: 0 }}>
             <DataTable rowKey="id" minWidth={narrow ? 930 : 890} rows={[...lines, { id: 'total', total: true, product: 'Total', weight: total }]} columns={[
               { key: 'product', label: 'Product', width: 'minmax(120px, 1fr)', render: (r) => (r.total ? <Text variant="body-3" strong>Total</Text> : <CommodityMarker commodity="fertilizer">{r.product}</CommodityMarker>) },
               { key: 'pack', label: 'Pack', width: '180px', render: (r) => (r.total ? '' : <Select options={OB_PACKS} defaultValue={r.pack} disabled={busy} />) },
@@ -496,7 +496,7 @@ export function NewDeliveryNote({ state = 'Grain' }) {
               ['Order maximum', '30.000 t'], ['Truck', 'ABZ 4412'], ['Truck loading weight', '30.000 t']]} />
           </Card>
           <Card gap={8} title={obCounted('Loaded lines', lines.length)}>
-            <div style={{ margin: '0 -16px' }}>
+            <div style={{ margin: 0 }}>
               <DataTable rowKey="id" minWidth={narrow ? 780 : 720} rows={[...lines, { id: 'total', total: true, product: 'Total', weight: total }]} columns={[
                 { key: 'product', label: 'Product', width: 'minmax(120px, 1fr)', render: (r) => (r.total ? <Text variant="body-3" strong>Total</Text> : <CommodityMarker commodity="fertilizer">{r.product}</CommodityMarker>) },
                 { key: 'pack', label: 'Pack', width: '190px', wrap: true },
@@ -550,7 +550,7 @@ export function NewDeliveryNote({ state = 'Grain' }) {
           { id: 'net', total: true, weighing: 'Net', weight: g.net },
         ]} />
         <Card gap={8} title={obCounted('Loaded lines', 1)}>
-          <div style={{ margin: '0 -16px' }}>
+          <div style={{ margin: 0 }}>
             <DataTable rowKey="id" minWidth={600} rows={[{ id: 'l1', commodity: 'Wheat', grade: 'Grade 1', shed: 'Shed A', stack: 'A1', loaded: g.net }]} columns={[
               { key: 'commodity', label: 'Commodity', width: 'minmax(120px, 1fr)', render: () => <CommodityMarker commodity="wheat">Wheat</CommodityMarker> },
               { key: 'grade', label: 'Grade', width: '100px' }, { key: 'shed', label: 'Shed', width: '90px' }, { key: 'stack', label: 'Stack', width: '80px' },

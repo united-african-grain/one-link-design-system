@@ -25,30 +25,30 @@ export function StockBoard({ role = 'Owner', mobile = false, state }) {
 
   const figures = (
     <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', gap: 16 }}>
-      <Card><Figure label="site total" value="34,117" unit="MT" size={compact ? 'display-4-condensed' : 'display-3-condensed'} derivation="across 7 stacks and silos" /></Card>
+      <Card><Figure label="Site total" value="34,117" unit="MT" size={compact ? 'display-4' : 'display-3'} derivation="across 7 stacks and silos" /></Card>
       <Card>
         <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'repeat(3, minmax(0,1fr))', gap: 16 }}>
-          <Figure label="committed" value="6,900" unit="MT" size="heading-3-condensed" derivation="already sold" />
-          <Figure label="third-party held" value="2,100" unit="MT" size="heading-3-condensed" derivation="in our shed, not our grain" />
-          <Figure label="free to sell" value="25,117" unit="MT" size="heading-3-condensed" derivation="site total less committed and 3P"
+          <Figure label="Committed" value="6,900" unit="MT" size="heading-3" derivation="already sold" />
+          <Figure label="Third-party held" value="2,100" unit="MT" size="heading-3" derivation="in our shed, not our grain" />
+          <Figure label="Free to sell" value="25,117" unit="MT" size="heading-3" derivation="site total less committed and 3P"
             derivationRows={[{ label: 'Site total', value: '34,117' }, { label: 'Committed', value: '−6,900' }, { label: 'Third-party held', value: '−2,100' }, { label: 'Free to sell', value: '25,117', total: true }]} />
         </div>
       </Card>
       <Card style={{ gridColumn: compact ? undefined : 'span 2' }}>
         {restricted
           ? <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Text variant="body-3" tone="secondary">book value at cost</Text><div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><RestrictedCell /><Text variant="body-3" tone="tertiary">Not available to Stock Control</Text></div></div>
-          : <Figure label="book value at cost" value="K190,790,400" size="heading-1-condensed" derivation="weighted average cost across stacks" />}
+          : <Figure label="Book value at cost" value="K190,790,400" size="heading-1" derivation="weighted average cost across stacks" />}
       </Card>
     </div>
   );
 
   const needs = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <SectionLabel>needs attention</SectionLabel>
+      <SectionLabel>Needs attention</SectionLabel>
       <Card padding={4}>
-        <RailRow severity="critical" subject="Negative balance candidate: B2 soya" context="dispatch DN10000441 for 120 t would take B2 to −16 t · movement held" right={<Button size="xsmall" variant="outline">Investigate</Button>} style={{ padding: '10px 12px' }} />
-        <RailRow severity="high" subject="C1 soya meal uncounted for 82 days" context="policy is monthly · 5,917 t unverified since 12 May" right={<Button size="xsmall" variant="outline">Count now</Button>} style={{ padding: '10px 12px' }} />
-        <RailRow severity="normal" subject="Legacy 3P storage accruing since 14 Jun" context="2,100 t at $4.50/t/mo · $4,410 accrued, unbilled" right={<Button size="xsmall" variant="ghost">View accrual</Button>} style={{ padding: '10px 12px' }} />
+        <RailRow severity="critical" subject="Negative balance candidate: B2 soya" context="dispatch DN10000441 for 120 t would take B2 to −16 t · movement held" right={<Button size="xsmall" variant="outline">Investigate</Button>} style={{ padding: '10px 0' }} />
+        <RailRow severity="high" subject="C1 soya meal uncounted for 82 days" context="policy is monthly · 5,917 t unverified since 12 May" right={<Button size="xsmall" variant="outline">Count now</Button>} style={{ padding: '10px 0' }} />
+        <RailRow severity="normal" subject="Legacy 3P storage accruing since 14 Jun" context="2,100 t at $4.50/t/mo · $4,410 accrued, unbilled" right={<Button size="xsmall" variant="ghost">View accrual</Button>} style={{ padding: '10px 0' }} />
       </Card>
     </div>
   );
@@ -66,7 +66,7 @@ export function StockBoard({ role = 'Owner', mobile = false, state }) {
 
   const table = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <SectionLabel>stacks and silos</SectionLabel>
+      <SectionLabel>Stacks and silos</SectionLabel>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <CapsuleGroup value={owners} onChange={setOwners} options={[{ value: 'All owners', label: 'All owners', count: 7 }, { value: 'Own', label: 'Own', count: 6 }, { value: 'Third party', label: 'Third party', count: 1 }]} />
       </div>

@@ -17,6 +17,8 @@ export interface CapsuleGroupProps {
   value?: string;
   onChange?: (value: string) => void;
   mobile?: boolean;
+  /** The row that switches which list is shown: words over one line, the open view underlined. */
+  line?: boolean;
   style?: React.CSSProperties;
 }
 export function CapsuleGroup(props: CapsuleGroupProps): JSX.Element;

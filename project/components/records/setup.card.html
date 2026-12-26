@@ -17,26 +17,26 @@ function Demo(){
   const [tab,setTab]=React.useState('Details');
   const [method,setMethod]=React.useState('oldest');
   return <div className="col">
-    <Text variant="caption-1-condensed" tone="tertiary">Fields (UX-21)</Text>
+    <Text variant="caption-1" tone="tertiary">Fields (UX-21)</Text>
     <div className="grid">
       <Field label="Value (kg)" required><Input defaultValue="100" align="right" inputMode="decimal"/></Field>
       <Field label="Applies to"><Select options={['Default','Commodity form: bagged']}/></Field>
       <Field label="Effective from" error="Effective from must be now or later."><Input defaultValue="25 Sep 2026, 00:00 CAT" invalid/></Field>
       <Field label="Reason"><Input multiline defaultValue="Agreed tolerance for the new season"/></Field>
     </div>
-    <Text variant="caption-1-condensed" tone="tertiary">Alternatives, one unavailable (UX-17)</Text>
+    <Text variant="caption-1" tone="tertiary">Alternatives, one unavailable (UX-17)</Text>
     <RadioList value={method} onChange={setMethod} options={[{value:'oldest',label:'Oldest debt first',hint:'In force'},{value:'largest',label:'Largest debt first'},{value:'smallest',label:'Smallest debt first',disabled:true,reason:'Needs debt ageing, which arrives with Farmer finance.'}]}/>
-    <Text variant="caption-1-condensed" tone="tertiary">Refusal (S57 blocked action)</Text>
+    <Text variant="caption-1" tone="tertiary">Refusal (S57 blocked action)</Text>
     <Refusal action="Submit for approval" reason="The weighbridge at Chisamba Shed has not reported since 06:10"/>
-    <Text variant="caption-1-condensed" tone="tertiary">Record highlights (UX-19)</Text>
+    <Text variant="caption-1" tone="tertiary">Record highlights (UX-19)</Text>
     <RecordHighlights kind="Setting" title="GRN reconcile tolerance" status={<StatusMark kind="clean" label="Active" size="body-4"/>} tab={tab} onTab={setTab}
       actions={<><Button variant="outline" size="small">Add override</Button><Button size="small">Schedule change</Button></>}
       fields={[{label:'In force',value:'80 kg'},{label:'Next change',value:'100 kg from 28 Sep 2026, 00:00 CAT'},{label:'Area',value:'Intake'},{label:'Type',value:'Mass (kg)'},{label:'Owner',value:'Administrator'}]}/>
-    <Text variant="caption-1-condensed" tone="tertiary">Checkbox rows: bundles with their price tiers (UX-26)</Text>
+    <Text variant="caption-1" tone="tertiary">Checkbox rows: bundles with their price tiers (UX-26)</Text>
     <CheckboxList values={['Clerk']} options={[{value:'Trading',label:'Trading',hint:'Price tiers: Gate, Contract, Sell'},{value:'Clerk',label:'Clerk'},{value:'Administrator',label:'Administrator'}]}/>
-    <Text variant="caption-1-condensed" tone="tertiary">One-time code: the activation code, shown once (S10 A3)</Text>
+    <Text variant="caption-1" tone="tertiary">One-time code: the activation code, shown once (S10 A3)</Text>
     <div className="stage" style={{height:300}}><OneTimeCode contained code="7Q4-K9M-2XP" expires="28 Sep 2026, 09:15 CAT"/></div>
-    <Text variant="caption-1-condensed" tone="tertiary">Reason dialog (UX-22): Confirm waits for 10 characters, then shows its spinner</Text>
+    <Text variant="caption-1" tone="tertiary">Reason dialog (UX-22): Confirm waits for 10 characters, then shows its spinner</Text>
     <div className="grid">
       <div className="stage"><ReasonDialog contained>Bag-count tolerance changes from 0 bags to 2 bags, effective 01 Oct 2026, 00:00 CAT.</ReasonDialog></div>
       <div className="stage"><ReasonDialog contained busy defaultReason="Season start, agreed with the owner">Bag-count tolerance changes from 0 bags to 2 bags, effective 01 Oct 2026, 00:00 CAT.</ReasonDialog></div>

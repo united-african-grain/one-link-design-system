@@ -30,7 +30,7 @@ function PhFigure({ label, value, strong }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
       <span style={textStyle('body-4', { tone: 'secondary' })}>{label}</span>
-      <span style={{ ...textStyle(strong ? 'heading-3-condensed' : 'body-2', { tabular: true }), whiteSpace: 'nowrap' }}>{value}</span>
+      <span style={{ ...textStyle(strong ? 'heading-3' : 'body-2', { tabular: true }), whiteSpace: 'nowrap' }}>{value}</span>
     </div>
   );
 }

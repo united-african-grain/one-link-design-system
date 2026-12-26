@@ -98,7 +98,7 @@ function InGrainLines({ lines, disabled, total, target }) {
   const sel = (options, value) => <Select options={options} defaultValue={value} disabled={disabled} />;
   return (
     <Card gap={8} title={<>Lines <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{lines.length}</Count></span></>}>
-      <div style={{ margin: '0 -16px' }}>
+      <div style={{ margin: 0 }}>
         <DataTable rowKey="id" minWidth={narrow ? 900 : 790} rows={lines} columns={[
           { key: 'line', label: 'Line', width: '52px' },
           { key: 'commodity', label: 'Commodity', width: 'minmax(124px, 1fr)', render: (r) => sel(['Wheat', 'Maize', 'Soya'], r.commodity) },
@@ -191,7 +191,7 @@ export function NewGoodsReceivedNote({ state = 'Grain' }) {
     const rows = [{ ...IN_FERT_LINES[0], count, expected }, { id: 'total', total: true, product: 'Total', count, expected }];
     const linesCard = (
       <Card gap={8} title={<>Lines <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>1</Count></span></>}>
-        <div style={{ margin: '0 -16px' }}>
+        <div style={{ margin: 0 }}>
           <DataTable rowKey="id" minWidth={860} rows={rows} columns={[
             { key: 'product', label: 'Product', width: 'minmax(120px, 1fr)', render: (r) => (r.total ? <Text variant="body-3" strong>Total</Text> : <CommodityMarker commodity="fertilizer">{r.product}</CommodityMarker>) },
             { key: 'pack', label: 'Pack', width: '110px' },

@@ -16,10 +16,15 @@ export function Page({ module, onModule, sync = 'live', syncLabel, nav, section,
   );
 }
 
-/** Vertical stack with the section gap: --section-gap, --section-gap-desktop from 1024px. */
+/** Vertical stack with the section gap: --section-gap, --section-gap-desktop from 1024px. A ListBar or Filters sits 16px from the list
+    under it; when a plain div of cards stands between them, the section gap stays. */
 export function Sections({ children, style }) {
   const desktop = useMinWidth(1024);
-  return <div style={{ display: 'flex', flexDirection: 'column', gap: desktop ? 'var(--section-gap-desktop)' : 'var(--section-gap)', minWidth: 0, ...style }}>{children}</div>;
+  const items = React.Children.toArray(children);
+  return <div style={{ display: 'flex', flexDirection: 'column', gap: desktop ? 'var(--section-gap-desktop)' : 'var(--section-gap)', minWidth: 0, ...style }}>
+    {items.map((c, i) => (React.isValidElement(c) && (c.type === ListBar || c.type === Filters) && items[i + 1]?.type !== 'div'
+      ? <div key={c.key} data-list-head style={{ minWidth: 0, marginBottom: `calc(16px - var(${desktop ? '--section-gap-desktop' : '--section-gap'}))` }}>{c}</div> : c))}
+  </div>;
 }
 
 /** Content column + sticky rail (top 128px), 40px gap. Rail 320px from 1152px, 358px from 1280px; below 1152px a single column with the rail stacked first, under the page head. */

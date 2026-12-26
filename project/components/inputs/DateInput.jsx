@@ -43,10 +43,10 @@ function Square({ selected, current, disabled, children, style, ...rest }) {
   );
 }
 
-function TimeColumn({ label, count, value, onPick }) {
+function TimeColumn({ label, count, value, now, onPick }) {
   const list = useRef(null);
-  // Opens with the chosen time in the middle of the column.
-  useEffect(() => { if (value) list.current.scrollTop = +value * 36 - 108; }, []);
+  // Opens with the chosen time in the middle of the column, or the time now when none is chosen.
+  useEffect(() => { list.current.scrollTop = +(value || now) * 36 - 108; }, []);
   return (
     <div role="group" aria-label={label} style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
       <span style={{ textAlign: 'center', ...textStyle('caption-1', { tone: 'secondary' }) }}>{label}</span>
@@ -98,8 +98,8 @@ export function CalendarPanel({ kind = 'date', value = '', min, max, now = lusak
         )}
         {kind === 'time' || kind === 'datetime-local' ? (
           <div style={{ display: 'flex', gap: 4, paddingLeft: kind === 'time' ? 0 : 12, boxShadow: kind === 'time' ? 'none' : 'inset 1px 0 0 var(--border)' }}>
-            <TimeColumn label="Hour" count={24} value={hour} onPick={(h) => pickTime(h, minute || '00')} />
-            <TimeColumn label="Minute" count={60} value={minute} onPick={(m) => pickTime(hour || '00', m)} />
+            <TimeColumn label="Hour" count={24} value={hour} now={clock.slice(0, 2)} onPick={(h) => pickTime(h, minute || '00')} />
+            <TimeColumn label="Minute" count={60} value={minute} now={clock.slice(3)} onPick={(m) => pickTime(hour || '00', m)} />
           </div>
         ) : null}
       </div>

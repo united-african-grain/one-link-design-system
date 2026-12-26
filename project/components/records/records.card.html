@@ -12,7 +12,7 @@
 </head><body><div id="root"></div>
 <script type="text/babel">
 loadDS('../').then((DS) => {
-const { Icon, Text, textStyle, Avatar, Logo, Button, PressButton, PressToggle, Capsule, CapsuleGroup, Segmented, LineStepper, StatusMark, ProvenanceChip, ConfirmationChip, Banner, SeverityTag, EmptyState, Skeleton, CardSkeleton, Dialog, SearchField, Tabs, CommodityTabs, SyncStatus, Header, MobileShell, MODULES, QuantityChip, ShareBar, Figure, Card, CardRow, Dot, RailRow, DataTable, RestrictedCell, DerivedCell, RefCell, ChartCard, ChartAttribution, EvidenceTile, Timeline, ActionPanel, AmountRow, SummaryList, RadioList, ReconcilePanel } = DS;
+const { Icon, Text, textStyle, Avatar, Logo, Button, PressButton, PressToggle, Capsule, CapsuleGroup, Segmented, LineStepper, StatusMark, ProvenanceChip, ConfirmationChip, Banner, SeverityTag, EmptyState, Skeleton, CardSkeleton, Dialog, SearchField, Tabs, CommodityTabs, SyncStatus, Header, MobileShell, MODULES, QuantityChip, ShareBar, Figure, Card, CardRow, Dot, RailRow, DataTable, RestrictedCell, DerivedCell, RefCell, ChartCard, ChartAttribution, EvidenceTile, Timeline, ActionPanel, AmountRow, SummaryList, RadioList, ReconcilePanel, Facts } = DS;
 const L=(t)=><span className="lbl">{t}</span>;
 
 function Demo(){
@@ -51,6 +51,7 @@ function Demo(){
         <ReconcilePanel outcome="block" columns={[{label:'Gross',value:'34.20',unit:'t',provenance:'synced'},{label:'Tare',value:'36.00',unit:'t',provenance:'unverified',color:'var(--error-strong)'},{label:'Net',value:'—',provenance:'unverified'}]}/>
       </div>
     </div>
+    <Facts items={[{label:'Destination',value:'Zimbabwe'},{label:'Export permit',value:'EP-0093'},{label:'Border post',value:'Chirundu'},{label:'Driver phone',value:''},{label:'Note',value:'Deliver to the north gate before noon.',wide:true}]}/>
     <div className="row" style={{alignItems:'flex-start',gap:32}}>
       <div className="row">{L('evidence')}<EvidenceTile caption="photo-dsp0219-probe-1" time="19:16"/><EvidenceTile kind="voice" duration="0:47" caption="voice-dsp0219-bemba-47s"/><EvidenceTile kind="receipt" caption="slip-wbt10001605"/></div>
       <div style={{flex:1,maxWidth:420}}><Timeline entries={[{text:'Delivery weighed in at 30.02 t',actor:'bridge',time:'1 Aug 18:02'},{text:'Grading: moisture 13.4% · deduction 0.32 t applied',actor:'P. Zulu',time:'1 Aug 19:16'},{text:'Dispute lodged by Kapiri Farms',actor:'C. Musonda',time:'1 Aug 18:14'},{text:'Deduction reversed: credit 0.32 t',actor:'J. du Mulenga',time:'12 Sep 09:10',compensating:true}]}/></div>

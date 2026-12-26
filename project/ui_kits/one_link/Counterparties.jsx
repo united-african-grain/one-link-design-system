@@ -72,7 +72,7 @@ const CP_LIST = [
     matched a remembered spelling. */
 function CpResult({ name, type, aka, onOpen }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 16px', minWidth: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 0', minWidth: 0 }}>
       <CpLink onClick={onOpen}>{name}</CpLink>
       <span style={textStyle('body-4', { tone: 'secondary' })}>{type}</span>
       {aka ? <span data-aka="" style={textStyle('body-4', { tone: 'secondary' })}>Also known as {aka}</span> : null}
@@ -114,7 +114,7 @@ export function CounterpartyFind({ state = 'Global search', onOpen }) {
         </Card>
       ) : (
         <Card title={<>Counterparties <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 4 }}><Count>{state === 'Also known as' ? 1 : 2}</Count></span></>} gap={4}>
-          <div style={{ margin: '0 -16px -16px' }}>
+          <div style={{ margin: 0 }}>
             <CpResult name="Riverbend Milling" type="Mill" aka={state === 'Also known as' ? 'RB Mills' : null} onOpen={open} />
             {state === 'Also known as' ? null : <div style={{ boxShadow: 'inset 0 1px 0 var(--border-light)' }}><CpResult name="Riverbend Feeds Ltd" type="Feed mill" onOpen={open} /></div>}
           </div>
@@ -122,7 +122,7 @@ export function CounterpartyFind({ state = 'Global search', onOpen }) {
       )}
       {state === 'Global search' ? (
         <Card title={<>Contracts <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 4 }}><Count>3</Count></span></>} gap={8}>
-          <div style={{ margin: '0 -12px -12px' }}>
+          <div style={{ margin: 0 }}>
             <DataTable rowKey="ref" minWidth={520} rows={CP_CONTRACTS} columns={[
               { key: 'ref', label: 'Contract', width: '120px', render: (r) => cpLink(r.ref) },
               { key: 'cp', label: 'Counterparty', width: 'minmax(160px, 1fr)', render: () => 'Riverbend Milling' },
@@ -160,7 +160,7 @@ const CP_INVOICES = [
 function CpRelated({ title, count, children }) {
   return (
     <Card gap={8} title={<>{title}{' '}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 4 }}><Count>{count}</Count></span></>} headerRight={<Button variant="ghost" size="xsmall">View all</Button>}>
-      <div style={{ margin: '0 -12px -12px' }}>{children}</div>
+      <div style={{ margin: 0 }}>{children}</div>
     </Card>
   );
 }
@@ -292,7 +292,7 @@ export function CounterpartyGroup({ onOpen }) {
   const cell = (label, value, asOf) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
       <span style={textStyle('body-4', { tone: 'secondary' })}>{label}</span>
-      <span style={textStyle('heading-3-condensed', { tabular: true })}>{value}</span>
+      <span style={textStyle('heading-3', { tabular: true })}>{value}</span>
       <span data-as-of="" style={textStyle('body-4', { tone: 'secondary' })}>As of {asOf}</span>
     </div>
   );
@@ -302,7 +302,7 @@ export function CounterpartyGroup({ onOpen }) {
       <SectionLabel>Remaining under contract, by product</SectionLabel>
       <FigureStrip cells={[cell('Wheat', '6,500 t', '04 Oct 2026'), cell('White maize', '500 t', '04 Oct 2026'), cell('Members', '2', '05 Oct 2026')]} />
       <Card gap={8} title={<>Members' contracts <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 4 }}><Count>{GROUP_ROWS.length}</Count></span></>}>
-        <div style={{ margin: '0 -12px -12px' }}>
+        <div style={{ margin: 0 }}>
           <DataTable rowKey="id" minWidth={720} rows={GROUP_ROWS} columns={[
             { key: 'member', label: 'Member', width: 'minmax(180px, 1fr)', render: (r) => <CpLink onClick={() => onOpen && onOpen('riverbend')}>{r.member}</CpLink> },
             { key: 'ref', label: 'Contract', width: '110px', render: (r) => cpLink(r.ref) },

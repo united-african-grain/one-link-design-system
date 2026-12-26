@@ -136,7 +136,7 @@ export function ImportPreview({ file, status = 'ready', tiles = [], columns = []
           {tiles.map((t, i) => (
             <Card key={i} padding={16} gap={4}>
               <span style={textStyle('body-3', { tone: 'secondary' })}>{t.label}</span>
-              <span style={textStyle('heading-3-condensed', { tabular: true })}>{t.value}</span>
+              <span style={textStyle('heading-3', { tabular: true })}>{t.value}</span>
               {t.note ? <span data-tile-note style={textStyle('body-3', { tone: 'tertiary' })}>{t.note}</span> : null}
             </Card>
           ))}

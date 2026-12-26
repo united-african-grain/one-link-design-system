@@ -364,7 +364,7 @@ export function AppShell({ nav = [], module, section, onNavigate, home = 'home',
       </aside>
 
       <div style={{ gridRow: 1, gridColumn: desktop ? 2 : 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: '100dvh', paddingBottom: tickerH, boxSizing: 'border-box' }}>
-        <header data-blurred={blurred || undefined} style={{ position: 'sticky', top: 0, zIndex: 30, background: blurred ? 'color-mix(in srgb, var(--surface) 80%, transparent)' : 'var(--surface)', backdropFilter: blurred ? 'blur(24px)' : undefined, WebkitBackdropFilter: blurred ? 'blur(24px)' : undefined, boxShadow: 'inset 0 -1px 0 var(--border)', transition: 'background var(--dur-default) var(--ease-default)' }}>
+        <header data-blurred={blurred || undefined} style={{ '--radius-control': 'var(--radius-max)', '--ol-button-line': 'var(--border-light)', position: 'sticky', top: 0, zIndex: 30, background: blurred ? 'color-mix(in srgb, var(--surface) 80%, transparent)' : 'var(--surface)', backdropFilter: blurred ? 'blur(24px)' : undefined, WebkitBackdropFilter: blurred ? 'blur(24px)' : undefined, boxShadow: 'inset 0 -1px 0 var(--border)', transition: 'background var(--dur-default) var(--ease-default)' }}>
           <div style={{ height: 'var(--header-top)', display: 'flex', alignItems: 'center', gap: roomy ? 12 : 8, padding: `0 ${pad}px`, minWidth: 0 }}>
             {drawer ? <IconButton icon={open ? 'x' : 'menu'} label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="ol-app-shell-nav" onClick={() => setOpen((o) => !o)} /> : null}
             <Breadcrumb parts={breadcrumb} roomy={roomy} />

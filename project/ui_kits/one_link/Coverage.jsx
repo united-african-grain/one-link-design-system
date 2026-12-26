@@ -42,16 +42,16 @@ export function Coverage({ mobile = false, state = 'Board' }) {
 
   const figures = (
     <FigureStrip cells={[
-      <Figure label="sold" value="144,000" unit="MT" size="heading-2-condensed" />,
-      <Figure label="firm secured" value="108,939" unit="MT" size="heading-2-condensed" derivation="signed purchase legs" />,
-      <Figure label="declared" value="10,500" unit="MT" size="heading-2-condensed" derivation="expected, non-binding, never subtracted" />,
+      <Figure label="Sold" value="144,000" unit="MT" size="heading-2" />,
+      <Figure label="Firm secured" value="108,939" unit="MT" size="heading-2" derivation="signed purchase legs" />,
+      <Figure label="Declared" value="10,500" unit="MT" size="heading-2" derivation="expected, non-binding, never subtracted" />,
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
-        <Figure label="short" value="35,061" unit="MT" size="heading-2-condensed" derivation="sold minus firm secured" />
+        <Figure label="Short" value="35,061" unit="MT" size="heading-2" derivation="sold minus firm secured" />
         <Button size="xsmall" variant="outline" onClick={() => setCalc(true)}>View details</Button>
       </div>,
-      ...(transit ? [<Figure label="supply on the way" value="640" unit="MT" size="heading-2-condensed" derivation="imported legs loaded, not yet offloaded, never subtracted"
+      ...(transit ? [<Figure label="Supply on the way" value="640" unit="MT" size="heading-2" derivation="imported legs loaded, not yet offloaded, never subtracted"
         derivationRows={COVERAGE_IN_TRANSIT.filter((m) => !m.total).map((m) => ({ label: m.mill, value: m.transit })).concat([{ label: 'Supply on the way', value: '640', total: true }])} />] : []),
-      <Figure label="could cover" value="1,840" unit="MT" size="heading-2-condensed" derivation="uncommitted stock and stock in transit, never subtracted"
+      <Figure label="Could cover" value="1,840" unit="MT" size="heading-2" derivation="uncommitted stock and stock in transit, never subtracted"
         derivationRows={[{ label: 'Uncommitted stock', value: '1,200' }, { label: 'Stock in transit', value: '640' }, { label: 'Could cover', value: '1,840', total: true }]} />,
     ]} />
   );
@@ -85,10 +85,10 @@ export function Coverage({ mobile = false, state = 'Board' }) {
   const rail = (
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <SectionLabel>needs you</SectionLabel>
+        <SectionLabel>Needs you</SectionLabel>
         <Card padding={4}>
-          <RailRow severity="high" subject="Tembo: 0 of 12 trucks against schedule this week" context="gone quiet · 6d" right={<Button size="xsmall" variant="outline">Call</Button>} style={{ padding: '10px 12px' }} />
-          <RailRow severity="normal" subject="ZAM4698 window ends in 9 days" context="780t still open · ends 11 Aug" right={<Button size="xsmall" variant="outline">Open</Button>} style={{ padding: '10px 12px' }} />
+          <RailRow severity="high" subject="Tembo: 0 of 12 trucks against schedule this week" context="gone quiet · 6d" right={<Button size="xsmall" variant="outline">Call</Button>} style={{ padding: '10px 0' }} />
+          <RailRow severity="normal" subject="ZAM4698 window ends in 9 days" context="780t still open · ends 11 Aug" right={<Button size="xsmall" variant="outline">Open</Button>} style={{ padding: '10px 0' }} />
         </Card>
       </div>
       <Card title="Coverage over the season" meta="firm legs against sold">

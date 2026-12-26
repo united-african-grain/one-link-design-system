@@ -52,7 +52,7 @@ export function SetupHead({ title, count, right }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-        <Text as="h1" variant="heading-2" strong style={{ margin: 0, overflowWrap: 'anywhere' }}>{title}</Text>
+        <Text as="h1" variant="page-title" style={{ margin: 0, overflowWrap: 'anywhere' }}>{title}</Text>
         {count != null ? <CountBadge>{count}</CountBadge> : null}
       </span>
       {right ? <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{right}</div> : null}
@@ -65,7 +65,7 @@ export function SetupHead({ title, count, right }) {
 export function CountCard({ title, count, objects, action, children }) {
   return (
     <Card gap={8} title={<>{title}{' '}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 4 }}><CountBadge>{count}</CountBadge></span></>} headerRight={action}>
-      {count === 0 ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '16px 0 8px' }} /> : <div style={{ margin: '0 -16px -16px' }}>{children}</div>}
+      {count === 0 ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '16px 0 8px' }} /> : <div style={{ margin: 0 }}>{children}</div>}
     </Card>
   );
 }

@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { IndicativeFigure, indicativeCalc, CalculationDetails, GapBar, NettingSides, PartialNettingDialog, MoneyDocument, Card, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const payable = [
   { id: 'p1', what: 'FD-0142, 25 Sep 2026, grade 2', weight: '31.980', rate: '500.00', amount: '15,990.00' },
   { id: 'p2', what: 'GRN10000419, 20 Sep 2026, grade 1', weight: '28.020', rate: '520.00', amount: '14,570.40' },

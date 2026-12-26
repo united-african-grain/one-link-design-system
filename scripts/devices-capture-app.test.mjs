@@ -293,8 +293,8 @@ describe('[M4.DS.03] the UAG One Link app', () => {
     assert.match(prove, /const sending = state === 'Sending' \|\| state === 'Queued';/, 'queued is still sending: the button stays busy');
     assert.match(prove, /'Receiver signature is required\.'/);
     for (const f of ['Receiver name', 'Received (bags)']) assert.ok(prove.includes(`label="${f}"`), f);
-    assert.match(prove, /<Card title="Photograph"/);
-    assert.match(prove, /<Card title="Receiver signature"/);
+    assert.match(prove, /<Card boxed title="Photograph"/);
+    assert.match(prove, /<Card boxed title="Receiver signature"/);
   });
 
   test('[M4.DS.03] no UAG One Link app screen renders a price, value or margin slot (AC 5)', () => {

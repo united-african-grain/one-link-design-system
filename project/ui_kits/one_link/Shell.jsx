@@ -63,7 +63,7 @@ export function PageHead({ title, meta, right, intro, breadcrumb, children }) {
       {breadcrumb ? <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4, ...textStyle('body-3', { tone: 'tertiary' }) }}>{breadcrumb.map((b, i) => <React.Fragment key={i}>{i > 0 ? <Icon name="chevron-right" size={14} /> : null}<span>{b}</span></React.Fragment>)}</span> : null}
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Text variant="heading-1-condensed" style={{ overflowWrap: 'anywhere' }}>{title}</Text>
+          <Text variant="page-title" style={{ overflowWrap: 'anywhere' }}>{title}</Text>
           {meta ? <span style={{ display: 'block', ...textStyle('body-3', { tone: 'secondary' }), fontVariantNumeric: 'tabular-nums' }}><MetaParts meta={meta} /></span> : null}
         </div>
         {right ? <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>{right}</div> : null}
@@ -74,18 +74,18 @@ export function PageHead({ title, meta, right, intro, breadcrumb, children }) {
   );
 }
 
-/** Section label above a group: caption-1-condensed tertiary. */
+/** Section label above a group: caption-1 tertiary. */
 export function SectionLabel({ children, right }) {
-  return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}><Text variant="caption-1-condensed" tone="tertiary">{children}</Text>{right}</div>;
+  return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}><Text variant="caption-1" tone="tertiary">{children}</Text>{right}</div>;
 }
 
-/** White card of figure cells split by 1px dividers. Cells wrap onto more rows when the card is narrower than ~150px per cell. */
-export function FigureStrip({ cells, padding = 16 }) {
+/** Figure cells between two lines, split by 1px dividers, no box. Cells wrap onto more rows when the strip is narrower than ~150px per cell. */
+export function FigureStrip({ cells, padding = 20 }) {
   const ref = useRef(null);
   const width = useElementWidth(ref);
-  const perRow = width ? Math.max(1, Math.min(cells.length, Math.floor((width - padding * 2) / 150))) : cells.length;
+  const perRow = width ? Math.max(1, Math.min(cells.length, Math.floor(width / 150))) : cells.length;
   return (
-    <div ref={ref} style={{ background: 'var(--elevated)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-minimal-soft)', padding, display: 'grid', gridTemplateColumns: `repeat(${perRow}, minmax(0,1fr))`, rowGap: 16 }}>
+    <div ref={ref} style={{ padding: `${padding}px 0`, boxShadow: 'inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border)', display: 'grid', gridTemplateColumns: `repeat(${perRow}, minmax(0,1fr))`, rowGap: 16 }}>
       {cells.map((c, i) => { const col = i % perRow; return <div key={i} style={{ paddingLeft: col ? 20 : 0, paddingRight: col < perRow - 1 && i < cells.length - 1 ? 20 : 0, borderLeft: col ? '1px solid var(--border-light)' : 0, minWidth: 0 }}>{c}</div>; })}
     </div>
   );

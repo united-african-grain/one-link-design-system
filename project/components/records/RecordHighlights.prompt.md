@@ -16,3 +16,5 @@ A field can lead to another record: give it a `link` and its value is drawn as t
   fields={[{ label: 'Type', value: 'Intake' }, { label: 'Owner', value: 'Clerk, Chisamba Shed' }, { label: 'Linked record', value: 'WBT10001599', link: '#/tickets/WBT10001599' }]}
   onLink={(f) => open(f.link)} />
 ```
+
+It has no box. The page's title is the large one, so the name here is body-1-strong.

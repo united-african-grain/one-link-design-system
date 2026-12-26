@@ -14,10 +14,10 @@ export function CommandCenter({ state = 'calm', mobile = false }) {
   const hero = (
     <Card padding={compact ? 16 : 20} gap={20}>
       <div style={{ display: compact ? 'flex' : 'grid', flexDirection: 'column', gridTemplateColumns: compact ? undefined : 'minmax(0,1fr) 1px minmax(0,1fr)', gap: compact ? 20 : 24, alignItems: 'start' }}>
-        <Figure label="your position right now" value="K125M" size={compact ? 'display-2-condensed' : 'display-1-condensed'} derivation="physical K80M · in-transit K45M"
+        <Figure label="Your position right now" value="K125M" size={compact ? 'display-2' : 'display-1'} derivation="physical K80M · in-transit K45M"
           derivationRows={[{ label: 'Physical stock', value: 'K80M' }, { label: 'In transit', value: 'K45M' }, { label: 'Position', value: 'K125M', total: true }]} />
         {compact ? null : <span style={{ alignSelf: 'stretch', background: 'var(--border-light)' }} />}
-        <Figure label="blended margin" value="K11.8M" size={compact ? 'heading-1-condensed' : 'display-3-condensed'} delta="9.4%" derivation="margin on delivered tonnes, month to date" />
+        <Figure label="Blended margin" value="K11.8M" size={compact ? 'heading-1' : 'display-3'} delta="9.4%" derivation="margin on delivered tonnes, month to date" />
       </div>
       <ChartCard title="Position over the month" height={compact ? 200 : 280} ranges={['1M', '3M', '1Y']} range="1M"
         series={[{ type: 'area', color: '#2563EB', name: 'Position', format: (v) => 'K' + Math.round(v) + 'M', data: pos }]}
@@ -27,11 +27,11 @@ export function CommandCenter({ state = 'calm', mobile = false }) {
 
   const tiles = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <SectionLabel>month to date</SectionLabel>
+      <SectionLabel>Month to date</SectionLabel>
       <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'repeat(3, minmax(0,1fr))', gap: 16 }}>
-        <Card><Figure label="in" value="+K8.8M" delta="12 receipts" deltaDirection="up" derivation="goods received, month to date" /></Card>
-        <Card><Figure label="out" value="K5.6M" derivation="8 dispatches" /></Card>
-        <Card><Figure label="net" value="+K3.2M" delta="net movement" deltaDirection="up" derivation="in K8.8M less out K5.6M" /></Card>
+        <Card><Figure label="In" value="+K8.8M" delta="12 receipts" deltaDirection="up" derivation="goods received, month to date" /></Card>
+        <Card><Figure label="Out" value="K5.6M" derivation="8 dispatches" /></Card>
+        <Card><Figure label="Net" value="+K3.2M" delta="net movement" deltaDirection="up" derivation="in K8.8M less out K5.6M" /></Card>
       </div>
     </div>
   );
@@ -39,23 +39,23 @@ export function CommandCenter({ state = 'calm', mobile = false }) {
   const rail = (
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <SectionLabel>what needs you</SectionLabel>
+        <SectionLabel>What needs you</SectionLabel>
         <Card padding={exception ? 4 : 0}>
           {exception ? (
             <>
-              <RailRow severity="critical" subject="GR10000377 · counterparty dispute" context="Kapiri Farms says 30.0t vs 29.7t" right={<Button size="xsmall" variant="outline">Review</Button>} style={{ padding: '10px 12px' }} />
-              <RailRow severity="high" subject="Chisamba Shed weighbridge offline" context="last record 3h 12m ago · tickets can still be photographed" right={<Button size="xsmall" variant="outline">Open tickets</Button>} style={{ padding: '10px 12px' }} />
+              <RailRow severity="critical" subject="GR10000377 · counterparty dispute" context="Kapiri Farms says 30.0t vs 29.7t" right={<Button size="xsmall" variant="outline">Review</Button>} style={{ padding: '10px 0' }} />
+              <RailRow severity="high" subject="Chisamba Shed weighbridge offline" context="last record 3h 12m ago · tickets can still be photographed" right={<Button size="xsmall" variant="outline">Open tickets</Button>} style={{ padding: '10px 0' }} />
             </>
           ) : <EmptyState meta="Checked 07:02 · next digest 13:00" />}
         </Card>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <SectionLabel>movements today</SectionLabel>
+        <SectionLabel>Movements today</SectionLabel>
         <Card padding={4}>
-          <RailRow subject="GR10000377 · Kapiri Farms" context="30.02t received" status={<StatusMark kind={exception ? 'attention' : 'clean'} size="body-4" />} right={<Text variant="heading-3-condensed">30.02t</Text>} style={{ padding: '10px 12px' }} />
-          <RailRow subject="GR10000360 · Northstar Commodities" context="28.20t received" status={<StatusMark kind="clean" size="body-4" />} right={<Text variant="heading-3-condensed">28.20t</Text>} style={{ padding: '10px 12px' }} />
-          <RailRow subject="DN10000441 · Crest Milling" context="120t dispatched" status={<StatusMark kind="awaiting" size="body-4" />} right={<Text variant="heading-3-condensed">120t</Text>} style={{ padding: '10px 12px' }} />
-          <RailRow subject="WBT10001605 · Northstar Commodities" context="net 28.20t · ready to receive" status={<ProvenanceChip kind="synced" />} style={{ padding: '10px 12px' }} />
+          <RailRow subject="GR10000377 · Kapiri Farms" context="30.02t received" status={<StatusMark kind={exception ? 'attention' : 'clean'} size="body-4" />} right={<Text variant="heading-3">30.02t</Text>} style={{ padding: '10px 0' }} />
+          <RailRow subject="GR10000360 · Northstar Commodities" context="28.20t received" status={<StatusMark kind="clean" size="body-4" />} right={<Text variant="heading-3">28.20t</Text>} style={{ padding: '10px 0' }} />
+          <RailRow subject="DN10000441 · Crest Milling" context="120t dispatched" status={<StatusMark kind="awaiting" size="body-4" />} right={<Text variant="heading-3">120t</Text>} style={{ padding: '10px 0' }} />
+          <RailRow subject="WBT10001605 · Northstar Commodities" context="net 28.20t · ready to receive" status={<ProvenanceChip kind="synced" />} style={{ padding: '10px 0' }} />
         </Card>
       </div>
     </>

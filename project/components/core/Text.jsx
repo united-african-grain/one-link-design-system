@@ -5,6 +5,7 @@ const INTER = {
   'display-1': ['var(--font-display-1)', 'var(--display-1-tracking)', true, 520],
   'display-4': ['var(--font-display-4)', 'var(--display-4-tracking)', true, 'var(--weight-strong-heading)'],
   'heading-1': ['var(--font-heading-1)', 'var(--heading-1-tracking)', true, 'var(--weight-strong-heading)'],
+  'page-title': ['var(--font-page-title)', 'var(--page-title-tracking)', true, 'var(--weight-strong-heading)'],
   'heading-2': ['var(--font-heading-2)', 'var(--heading-2-tracking)', true],
   'heading-3': ['var(--font-heading-3)', 'var(--heading-3-tracking)', true],
   'heading-4': ['var(--font-heading-4)', 'var(--heading-4-tracking)', true],

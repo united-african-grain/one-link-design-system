@@ -31,11 +31,11 @@ export function CreditBook({ mobile = false }) {
   const head = <PageHead title="Credit book: Winter Wheat 2026" meta="12 farmers · season 2026" right={<Capsule selected>Season 2026</Capsule>} />;
 
   const figures = <FigureStrip cells={[
-    <Figure label="total facility" value="$1,663,250" size="heading-2-condensed" derivation="12 farmers" />,
-    <Figure label="drawn exposure" value="$1,041,900" size="heading-2-condensed" derivation="62.6% utilised" />,
-    <Figure label="weighted live LTV" value="12.6%" size="heading-2-condensed" derivation={`at ${CREDIT_PRICE.price}, approved ${CREDIT_PRICE.approved}`} />,
+    <Figure label="Total facility" value="$1,663,250" size="heading-2" derivation="12 farmers" />,
+    <Figure label="Drawn exposure" value="$1,041,900" size="heading-2" derivation="62.6% utilised" />,
+    <Figure label="Weighted live LTV" value="12.6%" size="heading-2" derivation={`at ${CREDIT_PRICE.price}, approved ${CREDIT_PRICE.approved}`} />,
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Figure label="breaches" value="1 red · 3 amber" size="heading-3-condensed" />
+      <Figure label="Breaches" value="1 red · 3 amber" size="heading-3" />
       <Button size="xsmall" variant="outline">View alerts</Button>
     </div>,
   ]} />;

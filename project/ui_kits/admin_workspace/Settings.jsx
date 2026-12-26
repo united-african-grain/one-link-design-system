@@ -58,7 +58,7 @@ const RECENT = [
 
 function CardRows({ rows, onOpen }) {
   return rows.map((r, i) => (
-    <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, padding: '12px 16px', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }}>
+    <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, padding: '12px 0', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }}>
       <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
         <RecordLink onClick={onOpen}>{r.name}</RecordLink>
         <span style={textStyle('body-4', { tone: 'secondary' })}>{r.sub}</span>
@@ -98,7 +98,7 @@ export function SetupHome({ state = 'Needs attention', onSection }) {
         </div>
       )}
       <Card gap={8} title="Recent changes" headerRight={<HeaderLink onClick={() => onSection && onSection('audit')}>View audit log</HeaderLink>}>
-        <div style={{ margin: '0 -16px -16px' }}>
+        <div style={{ margin: 0 }}>
           <SetupTable rowKey="id" columns={[
             { key: 'record', label: 'Record', render: (r) => <RecordLink>{r.record}</RecordLink> },
             { key: 'change', label: 'Change' },

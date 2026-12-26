@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Icon } from '../core/Icon.jsx';
 import { textStyle } from '../core/Text.jsx';
 
-/** KPI figure: body-3 secondary label, condensed value, delta row, derivation line. Click opens a derivation popover when `derivation` rows are given. */
-export function Figure({ label, value, unit, size = 'heading-1-condensed', delta, deltaDirection, deltaSuffix, derivation, derivationRows, tone = 'primary', valueColor, align = 'left', style }) {
+/** KPI figure: body-3 secondary label, value in the reading type, delta row, derivation line. Click opens a derivation popover when `derivation` rows are given. */
+export function Figure({ label, value, unit, size = 'heading-2', delta, deltaDirection, deltaSuffix, derivation, derivationRows, tone = 'primary', valueColor, align = 'left', style }) {
   const [open, setOpen] = useState(false);
+  // A headline reads at heading-1 at most, in the reading type: a page's figures never outgrow its title by much.
+  const face = /^display/.test(size) ? 'heading-1' : size.replace('-condensed', '');
   const dir = deltaDirection || (typeof delta === 'string' && delta.trim().startsWith('-') ? 'down' : 'up');
   const dColor = dir === 'up' ? 'var(--content-accent-up)' : dir === 'down' ? 'var(--content-accent-down)' : 'var(--content-secondary)';
   const clickable = !!(derivationRows && derivationRows.length);
@@ -13,7 +15,7 @@ export function Figure({ label, value, unit, size = 'heading-1-condensed', delta
       {label ? <span style={textStyle('body-3', { tone: 'secondary' })}>{label}</span> : null}
       <button type="button" disabled={!clickable} onClick={() => setOpen((o) => !o)} style={{ border: 0, background: 'transparent', padding: 0, cursor: clickable ? 'pointer' : 'default', display: 'inline-flex', alignItems: 'baseline', gap: 6, color: 'inherit', textAlign: 'inherit',
         borderBottom: clickable ? '1px dotted var(--content-quaternary)' : 0 }}>
-        <span style={{ ...textStyle(size, { tabular: true, color: valueColor || (tone === 'primary' ? 'var(--content-primary)' : tone) }), whiteSpace: 'nowrap' }}>{value}</span>
+        <span style={{ ...textStyle(face, { tabular: true, color: valueColor || (tone === 'primary' ? 'var(--content-primary)' : tone) }), whiteSpace: 'nowrap' }}>{value}</span>
         {unit ? <span style={textStyle('body-3', { tone: 'quaternary' })}>{unit}</span> : null}
       </button>
       {delta != null ? (

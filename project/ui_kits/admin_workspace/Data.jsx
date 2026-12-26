@@ -266,7 +266,7 @@ export function UploadRecord({ state = 'Reversed' }) {
         <Dialog title={`Reverse ${u.id}?`} width={480} sheet={narrow} footer={<Button variant="ghost" size="small">Close</Button>}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <Refusal action="Reverse" reason="Records made after this upload depend on what it imported" />
-            <div style={{ margin: '0 -8px' }}>
+            <div style={{ margin: 0 }}>
               <SetupTable rowKey="id" columns={[{ key: 'record', label: 'Record', width: '100px', render: (r) => <RecordLink>{r.record}</RecordLink> }, { key: 'what', label: 'Depends on it', wrap: true }, { key: 'date', label: 'Date', width: '110px', tabular: true }]} rows={DEPENDENTS} />
             </div>
           </div>

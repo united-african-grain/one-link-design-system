@@ -3,10 +3,14 @@ import { Icon } from '../core/Icon.jsx';
 import { textStyle } from '../core/Text.jsx';
 import { useInteraction } from '../core/Interaction.jsx';
 
-/** Card container: white, radius 20, shadow minimal-soft, 16px padding, 12px gap.
+/** Section of a page: no box. Its title sits over a 1px line and its content starts on the same edge as the title.
+    An `interactive` card is pressed as a whole, so it keeps the box that says so: white, radius 20, shadow minimal-soft, `padding`.
+    `boxed` keeps it for the phone app, whose cards sit on a grey ground.
     With commodityColor (and optional commodityColor2 for the right side), hover fades in radial washes from each side plus a conic border (400ms in / 160ms out) and press scales 0.99. */
-export function Card({ title, meta, headerRight, footer, commodityColor, commodityColor2, interactive = false, closed = false, padding = 16, gap = 12, width, onClick, children, style }) {
+export function Card({ title, meta, headerRight, footer, commodityColor, commodityColor2, interactive = false, boxed: box = false, closed = false, padding = 16, gap = 12, width, onClick, children, style }) {
   const { hover, down, handlers } = useInteraction({ inert: !interactive });
+  const boxed = interactive || box;
+  const head = !!(title || meta || headerRight);
   const c = commodityColor;
   const c2 = commodityColor2 || commodityColor;
   const hoverable = interactive && c && !closed;
@@ -14,7 +18,7 @@ export function Card({ title, meta, headerRight, footer, commodityColor, commodi
   const mix = (col, pct) => `color-mix(in oklab, ${col} ${pct}%, transparent)`;
   return (
     <div onClick={onClick} {...handlers}
-      style={{ position: 'relative', isolation: 'isolate', background: 'var(--elevated)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-minimal-soft)', padding, display: 'flex', flexDirection: 'column', gap, width, boxSizing: 'border-box', cursor: onClick ? 'pointer' : 'default', outline: 'none',
+      style={{ position: 'relative', isolation: 'isolate', ...(boxed ? { background: 'var(--elevated)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-minimal-soft)', padding, gap } : null), display: 'flex', flexDirection: 'column', minWidth: 0, width, boxSizing: 'border-box', cursor: onClick ? 'pointer' : 'default', outline: 'none',
         transform: down && interactive ? 'scale(var(--scale-press-card))' : 'scale(1)', transition: 'transform var(--dur-default) ease', ...style }}>
       {c ? (
         <span aria-hidden style={{ position: 'absolute', inset: 0, zIndex: -1, border: '1px solid transparent', borderRadius: 'inherit', pointerEvents: 'none',
@@ -26,17 +30,17 @@ export function Card({ title, meta, headerRight, footer, commodityColor, commodi
           ].join(', '),
           opacity: on ? 1 : 0, transition: `opacity ${on ? 'var(--dur-card-in)' : 'var(--dur-card-out)'} var(--ease-card)` }} />
       ) : null}
-      {(title || meta || headerRight) ? (
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, position: 'relative' }}>
+      {head ? (
+        <div data-card-head="" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px', position: 'relative', ...(boxed ? null : { minHeight: 34, paddingBottom: 12, boxSizing: 'border-box', boxShadow: 'inset 0 -1px 0 var(--border)' }) }}>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {title ? <span style={{ ...textStyle('body-2', { strong: true, tone: closed ? 'quaternary' : 'primary' }), textWrap: 'pretty' }}>{title}</span> : null}
+            {title ? <span style={{ ...textStyle('body-1', { strong: true, tone: closed ? 'quaternary' : 'primary' }), textWrap: 'pretty' }}>{title}</span> : null}
             {meta ? <span style={{ ...textStyle('body-3', { tone: 'secondary' }), display: 'block', fontVariantNumeric: 'tabular-nums' }}><MetaParts meta={meta} /></span> : null}
           </div>
           {headerRight ? <div style={{ flex: 'none' }}>{headerRight}</div> : null}
         </div>
       ) : null}
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap }}>{children}</div>
-      {footer ? <div style={{ position: 'relative', ...textStyle('body-3', { tone: 'tertiary' }) }}><MetaParts meta={footer} split={false} /></div> : null}
+      <div data-card-body="" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap, paddingTop: !boxed && head ? 16 : 0 }}>{children}</div>
+      {footer ? <div style={{ position: 'relative', paddingTop: boxed ? 0 : 12, ...textStyle('body-3', { tone: 'tertiary' }) }}><MetaParts meta={footer} split={false} /></div> : null}
     </div>
   );
 }

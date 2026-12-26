@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '../core/Icon.jsx';
+import { FOCUS_RING } from './Field.jsx';
 import { textStyle } from '../core/Text.jsx';
 import { Button } from '../actions/Button.jsx';
 import { Dialog } from '../feedback/Dialog.jsx';
@@ -99,7 +100,7 @@ export function RecordSearchList({ id, word = 'record', typed = '', answer, fail
 /** The record once it is picked: its number or name, a link when this login has its page, and an x that clears it. */
 export function RecordSearchChosen({ text, href, onClear, disabled = false, word = 'record' }) {
   return (
-    <div role="group" data-record-chosen="" style={{ display: 'flex', alignItems: 'center', gap: 4, boxSizing: 'border-box', minHeight: 40, padding: '0 4px 0 12px', borderRadius: 'var(--radius-sm)', background: 'var(--grouped-light)' }}>
+    <div role="group" data-record-chosen="" style={{ display: 'flex', alignItems: 'center', gap: 4, boxSizing: 'border-box', minHeight: 36, padding: '0 4px 0 12px', borderRadius: 'var(--radius-xs)', background: 'var(--elevated)', boxShadow: 'inset 0 0 0 1px var(--border)' }}>
       <span style={{ flex: 1, minWidth: 0, padding: '8px 0', overflowWrap: 'anywhere', ...textStyle('body-3', { tone: href ? 'brand' : 'primary', tabular: true }) }}>
         {href ? <a href={href} target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'none' }}>{text}</a> : text}
       </span>
@@ -177,10 +178,10 @@ export function RecordSearch({ word = 'record', hint = 'Type a name', value = nu
   };
 
   if (value) return <RecordSearchChosen text={value.text} href={value.href} word={word} disabled={disabled} onClear={onClear} />;
-  const ring = invalid ? 'inset 0 0 0 1px var(--error-strong)' : focus ? 'inset 0 0 0 1px var(--border), 0 0 0 4px var(--grouped-light)' : 'none';
+  const ring = invalid ? 'inset 0 0 0 1px var(--error-strong)' : focus ? FOCUS_RING : 'inset 0 0 0 1px var(--border)';
   return (
     <div style={{ position: 'relative', minWidth: 0, ...style }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, boxSizing: 'border-box', height: 40, padding: '0 12px', borderRadius: 'var(--radius-sm)', background: focus ? 'var(--elevated)' : 'var(--grouped-light)', boxShadow: disabled ? 'none' : ring }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, boxSizing: 'border-box', height: 36, padding: '0 12px', borderRadius: 'var(--radius-xs)', background: disabled ? 'var(--grouped-light)' : 'var(--elevated)', boxShadow: disabled ? 'none' : ring }}>
         <Icon name="search" size={16} color={disabled ? 'var(--content-disabled)' : 'var(--content-secondary)'} />
         <input className="ol-input" type="text" role="combobox" autoComplete="off" spellCheck={false} placeholder={hint} disabled={disabled} value={text} aria-invalid={invalid || undefined} aria-busy={busy || undefined}
           aria-expanded={open} aria-haspopup="grid" aria-autocomplete="list" aria-controls={open ? id : undefined} aria-activedescendant={open && active >= 0 ? `${id}-${active}${onOpenCell ? '-open' : ''}` : undefined}

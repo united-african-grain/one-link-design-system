@@ -248,7 +248,7 @@ export function HmCard({ title, count, objects, link, onLink, children }) {
   return (
     <Card gap={8} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>}
       headerRight={link && !empty ? <HmLink onOpen={onLink}>{link}</HmLink> : null}>
-      {empty ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '16px 0 8px' }} /> : <div style={{ margin: '0 -16px -16px' }}>{children}</div>}
+      {empty ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '16px 0 8px' }} /> : <div style={{ margin: 0 }}>{children}</div>}
     </Card>
   );
 }
@@ -348,7 +348,7 @@ export function HmApprovalsCard({ rows, onOpen }) {
     <HmCard title="Items to approve" count={rows.length} objects="items" link="View all" onLink={() => onOpen && onOpen('approvals')}>
       {rows.map((r, i) => (
         <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen(r.id)}>{r.item}</HmLink>} context={r.summary} right={HM_PENDING}
-          style={{ padding: '10px 16px', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }} />
+          style={{ padding: '10px 0', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none' }} />
       ))}
     </HmCard>
   );
@@ -367,7 +367,7 @@ export function HmExceptionsCard({ rows, onOpen }) {
           {g.rows.map((r) => (
             <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen(r.id)}>{r.business}</HmLink>} context={r.businessRecord}
               right={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><Text variant="body-3" strong tabular>USD {r.value}</Text><Text variant="body-4" tone="secondary">{r.owner}</Text></span>}
-              style={{ padding: '10px 16px', boxShadow: 'inset 0 1px 0 var(--border-light)' }} />
+              style={{ padding: '10px 0', boxShadow: 'inset 0 1px 0 var(--border-light)' }} />
           ))}
         </div>
       ))}

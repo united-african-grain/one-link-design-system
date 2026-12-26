@@ -21,20 +21,20 @@ export function TradeBoard({ state = 'default', mobile = false, onOpen }) {
 
   const strip = (
     <FigureStrip cells={[
-      <Figure label="White maize" value="long 606t" size="heading-2-condensed" delta="606t" deltaDirection="up" derivation="signed legs less dispatches" />,
-      <Figure label="Wheat (local)" value="short 24,561t" size="heading-2-condensed" delta="24,561t" deltaDirection="down" derivation="target less firm and declared" />,
-      <Figure label="Soya" value="flat" size="heading-2-condensed" delta="0t" deltaDirection="flat" derivation="no open position" />,
-      <Figure label="Blended margin MTD" value="8.1%" size="heading-2-condensed" derivation="K11.8M on delivered tonnes" />,
+      <Figure label="White maize" value="long 606t" size="heading-2" delta="606t" deltaDirection="up" derivation="signed legs less dispatches" />,
+      <Figure label="Wheat (local)" value="short 24,561t" size="heading-2" delta="24,561t" deltaDirection="down" derivation="target less firm and declared" />,
+      <Figure label="Soya" value="flat" size="heading-2" delta="0t" deltaDirection="flat" derivation="no open position" />,
+      <Figure label="Blended margin MTD" value="8.1%" size="heading-2" derivation="K11.8M on delivered tonnes" />,
     ]} />
   );
 
   const needs = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <SectionLabel>needs you</SectionLabel>
+      <SectionLabel>Needs you</SectionLabel>
       <Card padding={4}>
-        <RailRow severity="critical" subject="ZAM4702 short 1,400t for Kafue Valley Milling" context="window closes in 12 days · 2d" right={<Button size="xsmall" variant="outline">Find supply</Button>} style={{ padding: '10px 12px' }} />
-        <RailRow severity="high" subject="2 trades awaiting approval" context="T-0142 · T-0141 · 3h / 1d4h" right={<Button size="xsmall" variant="outline">Review</Button>} style={{ padding: '10px 12px' }} />
-        <RailRow severity="high" subject="Tembo Farms gone quiet" context="0 of 12 expected trucks this week · 6d" right={<div style={{ display: 'flex', gap: 6 }}><Button size="xsmall" variant="outline">Call</Button><Button size="xsmall" variant="ghost">Flag</Button></div>} style={{ padding: '10px 12px' }} />
+        <RailRow severity="critical" subject="ZAM4702 short 1,400t for Kafue Valley Milling" context="window closes in 12 days · 2d" right={<Button size="xsmall" variant="outline">Find supply</Button>} style={{ padding: '10px 0' }} />
+        <RailRow severity="high" subject="2 trades awaiting approval" context="T-0142 · T-0141 · 3h / 1d4h" right={<Button size="xsmall" variant="outline">Review</Button>} style={{ padding: '10px 0' }} />
+        <RailRow severity="high" subject="Tembo Farms gone quiet" context="0 of 12 expected trucks this week · 6d" right={<div style={{ display: 'flex', gap: 6 }}><Button size="xsmall" variant="outline">Call</Button><Button size="xsmall" variant="ghost">Flag</Button></div>} style={{ padding: '10px 0' }} />
       </Card>
     </div>
   );
@@ -67,7 +67,7 @@ export function TradeBoard({ state = 'default', mobile = false, onOpen }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <SectionLabel right={mobile ? null : <Segmented options={['Cards', 'Table']} value={layout} onChange={setLayout} />}>pipeline</SectionLabel>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <CapsuleGroup mobile={mobile} value={stage} onChange={setStage} options={[{ value: 'Lead', label: 'Lead', count: 4 }, { value: 'Opportunity', label: 'Opportunity', count: 6 }, { value: 'Approved', label: 'Approved', count: 3 }, { value: 'Contracted', label: 'Contracted', count: 18 }, { value: 'Complete', label: 'Complete', count: 41 }]} />
+        <CapsuleGroup line mobile={mobile} value={stage} onChange={setStage} options={[{ value: 'Lead', label: 'Lead', count: 4 }, { value: 'Opportunity', label: 'Opportunity', count: 6 }, { value: 'Approved', label: 'Approved', count: 3 }, { value: 'Contracted', label: 'Contracted', count: 18 }, { value: 'Complete', label: 'Complete', count: 41 }]} />
         <Capsule chevron>Season 2026</Capsule>
         <Capsule chevron>All commodities</Capsule>
       </div>

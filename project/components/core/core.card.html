@@ -22,7 +22,7 @@ function Demo(){
     <div className="row">{L('icons 20/16/12')}{icons.slice(0,14).map(i=><Icon key={i} name={i} size={20} stroke={1.75} color="var(--content-primary)"/>)}</div>
     <div className="row">{L('')}{icons.slice(14).map(i=><Icon key={i} name={i} size={16} color="var(--content-secondary)"/>)}<Icon name="loader-circle" size={16} spin color="var(--content-secondary)"/></div>
     <div className="row">{L('avatars')}<Avatar initials="TM" size={32}/><Avatar initials="SL"/><Avatar initials="KV" commodityColor="var(--commodity-maize)"/><Avatar initials="CM" commodityColor="var(--commodity-wheat)"/><Avatar initials="KF" commodityColor="var(--commodity-soya)"/><Avatar initials="HM" commodityColor="var(--commodity-soya-meal)"/><Avatar initials="IM" commodityColor="var(--commodity-fertilizer)"/><Avatar initials="BB" commodityColor="var(--commodity-maize)" dimmed/></div>
-    <div className="row">{L('text')}<Text variant="heading-1-condensed">ZAM4702 · Kafue Valley Milling</Text><Text variant="body-2" strong>Body-2 strong</Text><Text variant="body-3" tone="secondary">body-3 secondary</Text><Text variant="body-4" tone="tertiary">body-4 tertiary</Text><Text variant="body-4" strong tone="up">+9.4%</Text><Text variant="body-4" strong tone="down">−3.8%</Text></div>
+    <div className="row">{L('text')}<Text variant="heading-1">ZAM4702 · Kafue Valley Milling</Text><Text variant="body-2" strong>Body-2 strong</Text><Text variant="body-3" tone="secondary">body-3 secondary</Text><Text variant="body-4" tone="tertiary">body-4 tertiary</Text><Text variant="body-4" strong tone="up">+9.4%</Text><Text variant="body-4" strong tone="down">−3.8%</Text></div>
   </div>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);

@@ -16,12 +16,15 @@ export function Field({ label, hint, error, required = false, htmlFor, children,
   );
 }
 
+/** What a focused field wears, shared by Input, Select, SearchField and RecordSearch. */
+export const FOCUS_RING = 'inset 0 0 0 1px var(--content-accent-brand), 0 0 0 3px color-mix(in srgb, var(--content-accent-brand) 16%, transparent)';
+
 function controlStyle({ focus, hover, invalid, disabled, multiline, select, align, large }) {
-  const ring = invalid ? 'inset 0 0 0 1px var(--error-strong)' : focus ? 'inset 0 0 0 1px var(--border), 0 0 0 4px var(--grouped-light)' : 'inset 0 0 0 0 transparent';
+  const ring = invalid ? 'inset 0 0 0 1px var(--error-strong)' : focus ? (large ? 'inset 0 0 0 1px var(--border), 0 0 0 4px var(--grouped-light)' : FOCUS_RING) : large ? 'inset 0 0 0 0 transparent' : `inset 0 0 0 1px ${hover ? 'var(--content-quaternary)' : 'var(--border)'}`;
   return {
-    boxSizing: 'border-box', display: 'block', width: '100%', minWidth: 0, height: multiline ? 'auto' : large ? 48 : 40, minHeight: multiline ? 88 : undefined, margin: 0,
-    padding: multiline ? '10px 12px' : select ? '0 36px 0 12px' : large ? '0 14px' : '0 12px', border: 0, borderRadius: 'var(--radius-sm)', outline: 'none', appearance: 'none', WebkitAppearance: 'none',
-    background: disabled ? 'var(--grouped-light)' : focus ? 'var(--elevated)' : hover ? 'color-mix(in srgb, var(--hover-mix-light), var(--grouped))' : 'var(--grouped-light)',
+    boxSizing: 'border-box', display: 'block', width: '100%', minWidth: 0, height: multiline ? 'auto' : large ? 48 : 36, minHeight: multiline ? 88 : undefined, margin: 0,
+    padding: multiline ? '10px 12px' : select ? '0 36px 0 12px' : large ? '0 14px' : '0 12px', border: 0, borderRadius: large ? 'var(--radius-sm)' : 'var(--radius-xs)', outline: 'none', appearance: 'none', WebkitAppearance: 'none',
+    background: disabled ? 'var(--grouped-light)' : focus || !large ? 'var(--elevated)' : hover ? 'color-mix(in srgb, var(--hover-mix-light), var(--grouped))' : 'var(--grouped-light)',
     color: disabled ? 'var(--content-disabled)' : 'var(--content-primary)', boxShadow: disabled ? 'none' : ring, resize: multiline ? 'vertical' : undefined,
     cursor: disabled ? 'not-allowed' : select ? 'pointer' : 'text', textAlign: align, fontVariantNumeric: align === 'right' ? 'tabular-nums' : undefined,
     transition: 'background-color var(--dur-default) var(--ease-default), box-shadow var(--dur-default) var(--ease-default)',
@@ -35,8 +38,8 @@ function useControlState() {
   return { focus, hover, on: { onFocus: () => setFocus(true), onBlur: () => setFocus(false), onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) } };
 }
 
-/** Text input or textarea (multiline): 40px (48px at size large, the signed-out screens), radius 12, grouped-light; focus turns it white with a border and a 4px
-    halo; invalid is a 1px error-strong ring. The twin of input[olInput] and textarea[olInput]. */
+/** Text input or textarea (multiline): 36px, radius 10, white with a 1px border; focus is a brand border and a 3px halo. Size large
+    (48px, radius 12, grouped-light) is the signed-out screens; invalid is a 1px error-strong ring. The twin of input[olInput] and textarea[olInput]. */
 export function Input({ multiline = false, invalid = false, align, size = 'medium', disabled = false, style, ...rest }) {
   const { focus, hover, on } = useControlState();
   const Tag = multiline ? 'textarea' : 'input';

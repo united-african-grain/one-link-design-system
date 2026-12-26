@@ -440,13 +440,13 @@ describe('[M7.DS.01] the existing kit screens gain only the M7 states (AC 2)', (
   test('[M7.DS.01] Coverage, StockBoard and the import states show their new states, the others unchanged', () => {
     const cov = draw('Coverage', 'In transit');
     const figures = findAll(cov, 'Figure').map((f) => f.props.label);
-    assert.equal(figures.indexOf('supply on the way'), figures.indexOf('short') + 1, 'supply on the way sits beside the gap');
+    assert.equal(figures.indexOf('Supply on the way'), figures.indexOf('Short') + 1, 'supply on the way sits beside the gap');
     const col = tableBy(cov, 'Mill');
     assert.ok(labels(col).includes('In transit (MT)'), 'the in-transit column state');
     assert.equal(kit.COVERAGE_IN_TRANSIT.find((r) => r.total).transit, '640', 'the same 640 MT Could cover counts as stock in transit');
     for (const st of ['Board', 'Calculation details']) {
       const t = draw('Coverage', st);
-      assert.ok(!findAll(t, 'Figure').some((f) => f.props.label === 'supply on the way'), `${st} unchanged`);
+      assert.ok(!findAll(t, 'Figure').some((f) => f.props.label === 'Supply on the way'), `${st} unchanged`);
       assert.equal(tables(t).length, 0, `${st} unchanged`);
     }
     assert.match(SRC.coverage, /COVERAGE_SHORT = \{\n  name: 'Short, wheat \(local\)', value: '35,061 MT'/, 'the short is not changed by supply on the way');

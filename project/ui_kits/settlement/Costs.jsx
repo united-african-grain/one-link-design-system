@@ -240,7 +240,7 @@ export function SupplierPrepayment({ state = 'Open', onOpen }) {
       <StPair>
         <Card title="Expected recovery" padding={16}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Text variant="heading-3-condensed" tabular><HmLink onOpen={() => setCalc(true)}>{full ? 'ZMW 0.00' : p.owed}</HmLink></Text>
+            <Text variant="heading-3" tabular><HmLink onOpen={() => setCalc(true)}>{full ? 'ZMW 0.00' : p.owed}</HmLink></Text>
             <StatusMark kind="pending" label="Expected, final at settlement" size="body-4" />
             <Text variant="body-4" tone="secondary">Recovered first at settlement, from deliveries in its scope. Nothing is posted as a recovery until a settlement is confirmed.</Text>
           </div>

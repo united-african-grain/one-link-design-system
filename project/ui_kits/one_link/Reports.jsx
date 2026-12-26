@@ -214,7 +214,7 @@ export function DailySummary({ state = 'With items' }) {
             <Text variant="body-3" tone="secondary" tabular>26 Sep 2026, data as of 07:02 CAT</Text>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
-            {kpiTiles(HM_TILES.map((t) => <KpiTile key={t.key} label={t.label} value={t.value} size="heading-2-condensed" style={{ boxShadow: 'inset 0 0 0 1px var(--border-light)' }} />))}
+            {kpiTiles(HM_TILES.map((t) => <KpiTile key={t.key} label={t.label} value={t.value} size="heading-2" style={{ boxShadow: 'inset 0 0 0 1px var(--border-light)' }} />))}
           </div>
           <RpEmailSection title="Items to approve" count={approvals.length} objects="items">
             {approvals.map((r) => <RpEmailRow key={r.id} title={r.item} sub={r.summary} right={<StatusMark kind="pending" label="Pending approval" size="body-4" />} />)}

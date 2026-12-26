@@ -19,13 +19,13 @@
   --panel-w: 350px;           /* action panel */
   --carousel-card-w: 350px;
   --carousel-card-h: 198px;
-  --section-gap: 24px;        /* 32px from 1024px */
-  --section-gap-desktop: 32px;
-  --card-gap: 16px;
+  --section-gap: 32px;        /* 44px from 1024px */
+  --section-gap-desktop: 44px;
+  --card-gap: 40px;            /* between sections side by side: they have no boxes */
   --card-pad: 16px;
   --card-inner-gap: 12px;
   --row-h: 36px;              /* card rows */
   --rail-row-h: 60px;
   --table-head-h: 36px;
-  --table-row-h: 48px;
+  --table-row-h: 44px;
 }

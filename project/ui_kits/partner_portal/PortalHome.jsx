@@ -49,7 +49,7 @@ export function PortalConfirm({ onBack }) {
       <Card gap={16}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '8px 0' }}>
           <Text variant="body-3" tone="secondary">booked weight</Text>
-          <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}><Text variant="display-4-condensed" tabular>28.20</Text><Text variant="body-2" tone="quaternary">t</Text></span>
+          <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}><Text variant="display-4" tabular>28.20</Text><Text variant="body-2" tone="quaternary">t</Text></span>
           <ProvenanceChip kind="synced" />
         </div>
         <SummaryList items={[{ label: 'Weighed in', value: '34.20 t' }, { label: 'Truck tare', value: '6.00 t' }, { label: 'Net booked', value: '28.20 t', strong: true }, { label: 'Reference', value: 'GR10000360' }]} />

@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { CheckpointTimeline, ReconcileCard, Card, Text, OFFLOAD_SOURCES, offloadSource } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const atBorder = [
   { key: 'loaded', status: 'done', date: '22 Sep 2026, 08:40', by: 'K. Zulu', source: 'port-schedule' },
   { key: 'in-transit', status: 'done', date: '22 Sep 2026, 09:10', by: 'System', source: 'port-schedule' },

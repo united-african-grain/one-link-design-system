@@ -52,7 +52,7 @@ describe('[ALIGN] ImportPreview per template (uploads wording)', () => {
   });
 
   test('[ALIGN] a tile carries an optional note under its value ("Rows 14 In file")', () => {
-    assert.match(src, /<span style=\{textStyle\('heading-3-condensed', \{ tabular: true \}\)\}>\{t\.value\}<\/span>\n\s*\{t\.note \? <span data-tile-note style=\{textStyle\('body-3', \{ tone: 'tertiary' \}\)\}>\{t\.note\}<\/span> : null\}/);
+    assert.match(src, /<span style=\{textStyle\('heading-3', \{ tabular: true \}\)\}>\{t\.value\}<\/span>\n\s*\{t\.note \? <span data-tile-note style=\{textStyle\('body-3', \{ tone: 'tertiary' \}\)\}>\{t\.note\}<\/span> : null\}/);
     assert.match(dts, /tiles\?: Array<\{ label: React\.ReactNode; value: React\.ReactNode; note\?: React\.ReactNode \}>;/);
   });
 

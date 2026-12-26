@@ -271,14 +271,14 @@ export function TradeBoardM6({ state, onOpen }) {
     <HmCard title="Items to approve" count={approvals.length} objects="items">
       {approvals.map((r, i) => (
         <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen(r.id)}>{r.item}</HmLink>} context={r.summary}
-          right={<TwStatus status="pending" />} style={{ padding: '10px 16px', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none', background: state === 'Amendment pending approval' && r.id === 'am1' ? 'var(--grouped-light)' : undefined }} />
+          right={<TwStatus status="pending" />} style={{ padding: '10px 0', boxShadow: i ? 'inset 0 1px 0 var(--border-light)' : 'none', background: state === 'Amendment pending approval' && r.id === 'am1' ? 'var(--grouped-light)' : undefined }} />
       ))}
     </HmCard>
     <HmCard title="Exceptions" count={exceptions.length} objects="exceptions">
       {exceptions.map((r) => (
         <RailRow key={r.id} subject={<HmLink onOpen={() => onOpen && onOpen(r.id)}>{r.business}</HmLink>} context={r.businessRecord}
           right={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><ExceptionStatus status="open" /><Text variant="body-4" tone="secondary">{r.owner}</Text></span>}
-          style={{ padding: '10px 16px', background: state === 'Close suggested' ? 'var(--grouped-light)' : undefined }} />
+          style={{ padding: '10px 0', background: state === 'Close suggested' ? 'var(--grouped-light)' : undefined }} />
       ))}
     </HmCard>
   </>;

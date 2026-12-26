@@ -23,8 +23,8 @@ export function ReconcilePanel({ columns, outcome = 'within', message, loading =
       <div ref={box} style={{ display: 'grid', gridTemplateColumns: stacked ? 'minmax(0,1fr)' : `repeat(${cols.length}, minmax(0,1fr))`, gap: 16 }}>
         {cols.map((c, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingLeft: i && !stacked ? 16 : 0, borderLeft: i && !stacked ? '1px solid var(--border-light)' : 0, paddingTop: i && stacked ? 16 : 0, borderTop: i && stacked ? '1px solid var(--border-light)' : 0, minWidth: 0 }}>
-            <span style={textStyle('caption-1-condensed', { tone: 'tertiary' })}>{c.label}</span>
-            <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 4 }}><span style={textStyle('heading-1-condensed', { tabular: true, color: c.color })}>{c.value}</span>{c.unit ? <span style={textStyle('body-3', { tone: 'quaternary' })}>{c.unit}</span> : null}</span>
+            <span style={textStyle('caption-1', { tone: 'tertiary' })}>{c.label}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 4 }}><span style={textStyle('heading-1', { tabular: true, color: c.color })}>{c.value}</span>{c.unit ? <span style={textStyle('body-3', { tone: 'quaternary' })}>{c.unit}</span> : null}</span>
             {c.sub ? <span style={{ ...textStyle('body-4', { tone: 'secondary' }), fontVariantNumeric: 'tabular-nums' }}>{c.sub}</span> : null}
             {c.provenance ? <ProvenanceChip kind={c.provenance} style={{ alignSelf: 'flex-start' }} /> : null}
           </div>

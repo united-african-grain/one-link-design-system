@@ -53,7 +53,7 @@ function OwnerRow({ title, sub, right, first }) {
 /** A phone card: title with count; empty keeps the title and count 0 and reads "No [objects] to display." */
 function OwnerCard({ title, count, objects, footer, children }) {
   return (
-    <Card gap={8} padding={16} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
+    <Card boxed gap={8} padding={16} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
       {count ? <div style={{ margin: '0 -16px', display: 'flex', flexDirection: 'column' }}>{children}</div> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} />}
       {count && footer ? <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, boxShadow: 'inset 0 1px 0 var(--border-light)', margin: '0 -16px -8px' }}>{footer}</div> : null}
     </Card>
@@ -105,7 +105,7 @@ function OwnerActions({ children }) {
 
 /** Label and value rows of a record on the phone. */
 function OwnerFacts({ rows }) {
-  return <Card padding={16}><SummaryList items={rows.map(([label, value]) => ({ label, value }))} /></Card>;
+  return <Card boxed padding={16}><SummaryList items={rows.map(([label, value]) => ({ label, value }))} /></Card>;
 }
 
 /** The approval on the phone (S08 J4, J11 step 2): Trade SYN4810 with its buyer, tonnage, margin at the rates frozen

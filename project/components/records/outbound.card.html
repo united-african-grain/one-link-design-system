@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { LoadMeter, CountMatch, bagCountReason, OutboundReconcile, VarianceReconcile, ProofOfDelivery, ReconcileCard, Refusal, Card, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const truck = [{ label: 'Maximum order weight', value: '30.000 t' }, { label: 'Truck loading weight', value: '30.000 t' }];
 const meter = (p) => <Card title="Load"><LoadMeter label={null} rows={truck} {...p}/></Card>;
 const missing = [{ item: 'Photograph', status: 'missing' }, { item: 'Receiver signature', status: 'missing' }, { item: 'Receiver name', status: 'missing' }];

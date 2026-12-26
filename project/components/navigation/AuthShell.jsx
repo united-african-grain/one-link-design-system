@@ -24,7 +24,7 @@ export function AuthShell({
   const wide = useMinWidth(1024);
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', minHeight: '100dvh', background: 'var(--surface)', color: 'var(--content-primary)', ...style }}>
-      <main style={{ display: 'flex', justifyContent: 'center', alignItems: 'safe center', boxSizing: 'border-box', width: '100%', minHeight: '100dvh', padding: wide ? '56px 24px 40px' : '40px 16px 32px' }}>
+      <main style={{ '--radius-control': 'var(--radius-max)', '--ol-button-line': 'var(--border-light)', display: 'flex', justifyContent: 'center', alignItems: 'safe center', boxSizing: 'border-box', width: '100%', minHeight: '100dvh', padding: wide ? '56px 24px 40px' : '40px 16px 32px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 32, width: '100%', maxWidth: 400, minWidth: 0 }}>
           <a href="#" aria-label={product} onClick={(e) => e.preventDefault()} style={{ display: 'inline-flex', alignSelf: 'flex-start', textDecoration: 'none', color: 'inherit', borderRadius: 'var(--radius-2xs)' }}>
             <Logo product={product} showBeta={showBeta} />

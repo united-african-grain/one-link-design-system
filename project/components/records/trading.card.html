@@ -13,7 +13,7 @@
 <script type="text/babel">
 loadDS('../').then((DS) => {
 const { MarginCell, PermitHeadroom, CalculationDetails, NotSet, DataTable, CommodityMarker, Card, Field, Input, Text } = DS;
-const L = (t) => <Text variant="caption-1-condensed" tone="tertiary">{t}</Text>;
+const L = (t) => <Text variant="caption-1" tone="tertiary">{t}</Text>;
 const legs = [
   { id: 'A', supplier: 'Lakeview Farms Ltd', pickup: 'Mkushi', tonnes: '700', buy: '246.40', rate: '13.65', perT: '11.95', margin: '8,365.00' },
   { id: 'B', supplier: 'Cameron Estates', pickup: 'Chisamba', tonnes: '500', buy: '258.00', rate: '15.60', perT: '-1.60', margin: '-800.00' },

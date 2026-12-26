@@ -10,7 +10,7 @@ function TabButton({ tab, active, cond, variant, onSelect }) {
     <button type="button" role="tab" aria-selected={active} data-active={active ? 'true' : 'false'} onClick={onSelect} {...handlers}
       style={{ border: 0, background: 'transparent', padding: 0, cursor: 'pointer', outline: 'none', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 6, flex: 'none', borderRadius: 'var(--radius-4xs)',
         boxShadow: focusVisible ? 'inset 0 0 0 2px color-mix(in srgb, var(--content-primary) 25%, transparent)' : 'none',
-        ...(cond ? textStyle('heading-2-condensed', { color }) : textStyle(variant === 'panel' ? 'body-2' : 'body-3', { strong: true, color })),
+        ...(cond ? textStyle('heading-2', { color }) : textStyle(variant === 'panel' ? 'body-2' : 'body-3', { strong: true, color })),
         transition: 'color var(--dur-default) var(--ease-default)' }}>
       {tab.label}{tab.count != null ? <span style={{ ...textStyle('body-3', { tone: 'tertiary' }) }}>{tab.count}</span> : null}
     </button>

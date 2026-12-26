@@ -555,8 +555,8 @@ export function BusinessChanges({ state = 'Business changes' }) {
       <SetupHead title="Audit logs" right={<Button variant="outline" size="small" icon="download" loading={state === 'Exporting'}>Export</Button>} />
       <Tabs tabs={['Access log', 'Business changes', 'Cloud activity']} value="Business changes" height={44} variant="panel" />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 220px))', gap: 12 }}>
-        <Field label="From"><Input type="date" defaultValue="2026-09-25" /></Field>
-        <Field label="To"><Input type="date" defaultValue="2026-09-26" /></Field>
+        <Field label="From"><DateInput value="2026-09-25" /></Field>
+        <Field label="To"><DateInput value="2026-09-26" /></Field>
         <Field label="User"><Select options={['All users', 'N. Phiri', 'J. Tembo', 'L. Mulenga']} /></Field>
       </div>
       <BusinessChangesLog restricted={state === 'Without the price tier'} empty={state === 'No match'} />

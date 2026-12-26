@@ -365,8 +365,8 @@ export function AccessLog({ state = 'Access log' }) {
         <>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, flex: '1 1 480px' }}>
-              <Field label="From"><Input type="date" defaultValue="2026-09-25" /></Field>
-              <Field label="To"><Input type="date" defaultValue="2026-09-26" /></Field>
+              <Field label="From"><DateInput value="2026-09-25" /></Field>
+              <Field label="To"><DateInput value="2026-09-26" /></Field>
               <Field label="User"><Select options={['All users', ...USERS.map((u) => u.name)]} /></Field>
             </div>
             <Button variant="outline" size="small" icon="download" loading={state === 'Exporting'}>Export</Button>

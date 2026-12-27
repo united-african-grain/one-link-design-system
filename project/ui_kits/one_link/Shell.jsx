@@ -117,9 +117,9 @@ export function Filters({ children, search }) {
   );
 }
 
-/** Section label above a group: caption-1 tertiary. */
+/** Section label above a group: caption-1 secondary, as a table's headings. */
 export function SectionLabel({ children, right }) {
-  return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}><Text variant="caption-1" tone="tertiary">{children}</Text>{right}</div>;
+  return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}><Text variant="caption-1" tone="secondary">{children}</Text>{right}</div>;
 }
 
 /** Figure cells between two lines, split by 1px dividers, no box. Cells wrap onto more rows when the strip is narrower than ~150px per cell. */

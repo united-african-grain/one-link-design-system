@@ -27,7 +27,7 @@ function loadComponent(file, names, deps = {}) {
   const code = transformSync(src, { loader: 'jsx', jsx: 'transform', jsxFactory: 'React.createElement', jsxFragment: 'React.Fragment' }).code;
   const R = { createElement: (type, props, ...children) => ({ type: typeof type === 'function' ? type.name : type, props: props || {}, children: children.flat() }), Fragment: 'Fragment' };
   const all = { React: R, textStyle: (variant, o = {}) => ({ font: variant, color: o.color }), useInteraction: () => ({ hover: false, down: false, focusVisible: false, handlers: {} }),
-    useState: (v) => [typeof v === 'function' ? v() : v, () => {}], useRef: () => ({ current: null }), useElementWidth: () => 0,
+    useState: (v) => [typeof v === 'function' ? v() : v, () => {}], useRef: () => ({ current: null }), useElementWidth: () => 0, useMinWidth: () => false,
     NotSet: stub('NotSet'), Icon: stub('Icon'), Button: stub('Button'), Dot: stub('Dot'), MetaParts: stub('MetaParts'), Card: stub('Card'),
     StatusMark: stub('StatusMark'), ShareBar: stub('ShareBar'), Restricted: stub('Restricted'), RefCell: stub('RefCell'), RecordHighlights: stub('RecordHighlights'), ...deps };
   return Function(...Object.keys(all), `${code}\nreturn { ${names.join(', ')} };`)(...Object.values(all));
@@ -92,6 +92,14 @@ describe('[1.6] KpiTile and DataTable: a number shows whole', () => {
     assert.notEqual(value.props.style.textOverflow, 'ellipsis');
     assert.notEqual(value.props.style.whiteSpace, 'nowrap');
     assert.equal(value.props.style.overflowWrap, 'anywhere');
+  });
+
+  test('a scrolling table keeps its last column in view on a computer, never on a phone or in a table typed into', () => {
+    const draw = (wide, props) => { const { DataTable } = loadComponent('data/DataTable.jsx', ['DataTable'], { useElementWidth: () => 900, useMinWidth: () => wide });
+      return tree(DataTable({ rows: [{ id: 'a', item: 'ZAM 4702', status: 'Delivering' }], columns: [{ key: 'item', label: 'Trade' }, { key: 'status', label: 'Status' }], minWidth: 1240, ...props })).filter((n) => n.props?.style?.position === 'sticky').length; };
+    assert.equal(draw(true, {}), 2, 'the heading and the cell');
+    assert.equal(draw(false, {}), 0);
+    assert.equal(draw(true, { keepLast: false }), 0);
   });
 
   test('[1.6] a scrolling table does not pull itself past the card it sits in, so the first column is whole (ClerkHome row 11)', () => {

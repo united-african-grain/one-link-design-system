@@ -3,9 +3,9 @@ import { Icon } from '../core/Icon.jsx';
 import { textStyle } from '../core/Text.jsx';
 import { useInteraction } from '../core/Interaction.jsx';
 
-/** Section of a page: no box. Its title sits over a 1px line and its content starts on the same edge as the title.
+/** Section of a page: no box. A 1px line stands over its title, darker than the lines between rows, so it reads as the start of a section; the content starts on the title's edge.
     An `interactive` card is pressed as a whole, so it keeps the box that says so: white, radius 20, shadow minimal-soft, `padding`.
-    `phone` is a section of the phone app: the title at heading-4 with 16px above it, and `flush` starts rows that carry their own space right under the line.
+    `phone` is a section of the phone app: the title at heading-4 with 16px above it and its line under it, and `flush` starts rows that carry their own space right under the line.
     With commodityColor (and optional commodityColor2 for the right side), hover fades in radial washes from each side plus a conic border (400ms in / 160ms out) and press scales 0.99. */
 export function Card({ title, meta, headerRight, footer, commodityColor, commodityColor2, interactive = false, phone = false, flush = false, closed = false, padding = 16, gap = 12, width, onClick, children, style }) {
   const { hover, down, handlers } = useInteraction({ inert: !interactive });
@@ -31,7 +31,8 @@ export function Card({ title, meta, headerRight, footer, commodityColor, commodi
           opacity: on ? 1 : 0, transition: `opacity ${on ? 'var(--dur-card-in)' : 'var(--dur-card-out)'} var(--ease-card)` }} />
       ) : null}
       {head ? (
-        <div data-card-head="" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px', position: 'relative', ...(boxed ? null : { minHeight: phone ? 37 : 34, paddingBottom: phone ? 8 : 12, marginTop: phone ? 16 : 0, boxSizing: 'border-box', boxShadow: 'inset 0 -1px 0 var(--border)' }) }}>
+        <div data-card-head="" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px', position: 'relative', ...(boxed ? null : phone ? { minHeight: 37, paddingBottom: 8, marginTop: 16, boxSizing: 'border-box', boxShadow: 'inset 0 -1px 0 var(--border)' }
+          : { minHeight: 42, paddingTop: 16, paddingBottom: 4, boxSizing: 'border-box', boxShadow: 'inset 0 1px 0 color-mix(in srgb, var(--content-primary) 24%, transparent)' }) }}>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
             {title ? <span style={{ ...textStyle(phone && !boxed ? 'heading-4' : 'body-1', { strong: true, tone: closed ? 'quaternary' : 'primary' }), textWrap: 'pretty' }}>{title}</span> : null}
             {meta ? <span style={{ ...textStyle('body-3', { tone: 'secondary' }), display: 'block', fontVariantNumeric: 'tabular-nums' }}><MetaParts meta={meta} /></span> : null}

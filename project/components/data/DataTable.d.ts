@@ -36,11 +36,13 @@ export interface DataTableProps<Row = any> {
   onExpand?: (key: string | number, open: boolean) => void;
   /** The chevron's accessible name: "Show contracts", or a function of the row. Default "Show details". */
   expandLabel?: string | ((row: Row) => string);
+  /** From 1024px a table wider than its page keeps its last column in view. false for a table that is typed into. Default true. */
+  keepLast?: boolean;
   style?: React.CSSProperties;
 }
 export function DataTable<Row = any>(props: DataTableProps<Row>): JSX.Element;
 export function RestrictedCell(props: { tooltip?: string }): JSX.Element;
 export function DerivedCell(props: { children: React.ReactNode; rows?: Array<{ label: React.ReactNode; value: React.ReactNode; total?: boolean }> }): JSX.Element;
 export function RefCell(props: { children: React.ReactNode; href?: string; onOpen?: () => void }): JSX.Element;
-/** A figure that opens its working: dark with a fine underline. */
+/** A figure that opens its working: dark and plain, underlined when pointed at. */
 export function FigureCell(props: { children: React.ReactNode; onOpen?: () => void }): JSX.Element;

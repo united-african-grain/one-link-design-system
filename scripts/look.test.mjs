@@ -31,8 +31,18 @@ describe('the look', () => {
     assert.equal(el.props.style.padding, 16);
     assert.equal(has(el, 'data-card-head').props.style.boxShadow, undefined);
   });
-  test('the phone app keeps its boxed cards until its own look is done', () => {
-    for (const f of ['ImportsApp', 'OwnerApp', 'TradingApp', 'DeliveryProof', 'FieldApp']) assert.doesNotMatch(read(`ui_kits/field_app/${f}.jsx`), /<Card(?! boxed)[ >]/, f);
+  test('a phone section has no box, a heading-4 title 16px clear of what is above it, and flush rows start under its line', () => {
+    const el = Card({ title: 'Flagged', phone: true, children: [] });
+    assert.equal(el.props.style.background, undefined);
+    const head = has(el, 'data-card-head');
+    assert.equal(head.props.style.marginTop, 16);
+    assert.equal(head.props.style.boxShadow, 'inset 0 -1px 0 var(--border)');
+    assert.equal(flat(head).find((n) => n.props.style?.font)?.props.style.font, 'heading-4');
+    assert.equal(has(el, 'data-card-body').props.style.paddingTop, 12);
+    assert.equal(has(Card({ title: 'Flagged', phone: true, flush: true, children: [] }), 'data-card-body').props.style.paddingTop, 0);
+  });
+  test('the phone app draws its sections as phone sections and boxes only a card that is pressed', () => {
+    for (const f of ['ImportsApp', 'OwnerApp', 'TradingApp', 'DeliveryProof', 'FieldApp']) assert.doesNotMatch(read(`ui_kits/field_app/${f}.jsx`), /<Card(?! phone)(?![^>]* interactive)[ >]/, f);
   });
   test('a tile that opens keeps its box; one that opens nothing does not', () => {
     const KpiTile = load('data/KpiTile.jsx', 'KpiTile');
@@ -52,7 +62,7 @@ describe('the look', () => {
   });
   test('every signed-in field is drawn alike; the signed-out size keeps its own', () => {
     for (const f of ['SearchField', 'RecordSearch']) assert.match(read(`components/inputs/${f}.jsx`), /FOCUS_RING/);
-    assert.match(read('components/inputs/Field.jsx'), /large \? 48 : 36/);
+    assert.match(read('components/inputs/Field.jsx'), /large \? 48 : phone \? 44 : 36/);
   });
   test('a list row is laid out once, by ListBar, and a button never squashes', () => {
     const kits = ['one_link', 'settlement', 'trading_workspace', 'imports', 'admin_workspace'].flatMap((k) => readdirSync(new URL(`../project/ui_kits/${k}`, import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => `ui_kits/${k}/${f}`));

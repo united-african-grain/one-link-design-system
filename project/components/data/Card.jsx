@@ -5,11 +5,11 @@ import { useInteraction } from '../core/Interaction.jsx';
 
 /** Section of a page: no box. Its title sits over a 1px line and its content starts on the same edge as the title.
     An `interactive` card is pressed as a whole, so it keeps the box that says so: white, radius 20, shadow minimal-soft, `padding`.
-    `boxed` keeps it for the phone app, whose cards sit on a grey ground.
+    `phone` is a section of the phone app: the title at heading-4 with 16px above it, and `flush` starts rows that carry their own space right under the line.
     With commodityColor (and optional commodityColor2 for the right side), hover fades in radial washes from each side plus a conic border (400ms in / 160ms out) and press scales 0.99. */
-export function Card({ title, meta, headerRight, footer, commodityColor, commodityColor2, interactive = false, boxed: box = false, closed = false, padding = 16, gap = 12, width, onClick, children, style }) {
+export function Card({ title, meta, headerRight, footer, commodityColor, commodityColor2, interactive = false, phone = false, flush = false, closed = false, padding = 16, gap = 12, width, onClick, children, style }) {
   const { hover, down, handlers } = useInteraction({ inert: !interactive });
-  const boxed = interactive || box;
+  const boxed = interactive;
   const head = !!(title || meta || headerRight);
   const c = commodityColor;
   const c2 = commodityColor2 || commodityColor;
@@ -31,15 +31,15 @@ export function Card({ title, meta, headerRight, footer, commodityColor, commodi
           opacity: on ? 1 : 0, transition: `opacity ${on ? 'var(--dur-card-in)' : 'var(--dur-card-out)'} var(--ease-card)` }} />
       ) : null}
       {head ? (
-        <div data-card-head="" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px', position: 'relative', ...(boxed ? null : { minHeight: 34, paddingBottom: 12, boxSizing: 'border-box', boxShadow: 'inset 0 -1px 0 var(--border)' }) }}>
+        <div data-card-head="" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px', position: 'relative', ...(boxed ? null : { minHeight: phone ? 37 : 34, paddingBottom: phone ? 8 : 12, marginTop: phone ? 16 : 0, boxSizing: 'border-box', boxShadow: 'inset 0 -1px 0 var(--border)' }) }}>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {title ? <span style={{ ...textStyle('body-1', { strong: true, tone: closed ? 'quaternary' : 'primary' }), textWrap: 'pretty' }}>{title}</span> : null}
+            {title ? <span style={{ ...textStyle(phone && !boxed ? 'heading-4' : 'body-1', { strong: true, tone: closed ? 'quaternary' : 'primary' }), textWrap: 'pretty' }}>{title}</span> : null}
             {meta ? <span style={{ ...textStyle('body-3', { tone: 'secondary' }), display: 'block', fontVariantNumeric: 'tabular-nums' }}><MetaParts meta={meta} /></span> : null}
           </div>
           {headerRight ? <div style={{ flex: 'none' }}>{headerRight}</div> : null}
         </div>
       ) : null}
-      <div data-card-body="" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap, paddingTop: !boxed && head ? 16 : 0 }}>{children}</div>
+      <div data-card-body="" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap, paddingTop: boxed || !head || flush ? 0 : phone ? 12 : 16 }}>{children}</div>
       {footer ? <div style={{ position: 'relative', paddingTop: boxed ? 0 : 12, ...textStyle('body-3', { tone: 'tertiary' }) }}><MetaParts meta={footer} split={false} /></div> : null}
     </div>
   );

@@ -17,3 +17,5 @@ A list row whose second line is a sentence (Setup Home's Pending approval and Us
 ```
 
 A card is a section of the page and has no box: its title sits over a line and its content starts on the title's edge. `interactive` keeps the box, because the whole card is pressed. `padding` and `gap` around the edge apply to an interactive card only. Never put a box round a section.
+
+On the phone app a section takes `phone`: the same line and no box, with a heading-4 title so it reads above the records under it, and 16px more above so sections stand apart. A list of rows takes `flush`. A task or record pressed as a whole is `interactive`, and keeps its box.

@@ -35,7 +35,7 @@ function TaFresh({ offline }) {
 /** A row of a phone card: the record as a link, a line under it, a figure on the right. */
 function TaRow({ title, sub, marker, right, first }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 16px', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 0', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <HmLink>{title}</HmLink>
         {marker ? <CommodityMarker commodity={marker.commodity}><Text variant="body-4" tone="secondary">{marker.text}</Text></CommodityMarker> : null}
@@ -48,8 +48,8 @@ function TaRow({ title, sub, marker, right, first }) {
 
 function TaCard({ title, count, objects, children }) {
   return (
-    <Card boxed gap={8} padding={16} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
-      {count ? <div style={{ margin: '0 -16px -8px', display: 'flex', flexDirection: 'column' }}>{children}</div> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} />}
+    <Card phone flush={!!count} gap={0} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
+      {count ? <div style={{ display: 'flex', flexDirection: 'column' }}>{children}</div> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} />}
     </Card>
   );
 }
@@ -138,7 +138,7 @@ export function AppDayPlan({ state = 'Today' }) {
               right={<><Text variant="body-4" strong tabular>{`${l.tonnes} t`}</Text><StatusMark kind={TA_LOAD_MARK[l.status].kind} label={TA_LOAD_MARK[l.status].label} size="caption-1" /></>} />
           ))}
         </TaCard>
-      )) : <Card boxed padding={16}><EmptyState title="No loads to display." /></Card>}
+      )) : <Card phone><EmptyState title="No loads to display." /></Card>}
     </TaPhone>
   );
 }

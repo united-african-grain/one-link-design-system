@@ -39,7 +39,7 @@ function OwnerPhone({ title, area, task = false, children, overlay }) {
 /** A row of a phone card: the record as a link, a line under it, a figure on the right and the chevron. */
 function OwnerRow({ title, sub, right, first }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 16px', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 0', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <HmLink>{title}</HmLink>
         <Text variant="body-4" tone="secondary" style={{ overflowWrap: 'anywhere' }}>{sub}</Text>
@@ -53,9 +53,9 @@ function OwnerRow({ title, sub, right, first }) {
 /** A phone card: title with count; empty keeps the title and count 0 and reads "No [objects] to display." */
 function OwnerCard({ title, count, objects, footer, children }) {
   return (
-    <Card boxed gap={8} padding={16} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
-      {count ? <div style={{ margin: '0 -16px', display: 'flex', flexDirection: 'column' }}>{children}</div> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} />}
-      {count && footer ? <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, boxShadow: 'inset 0 1px 0 var(--border-light)', margin: '0 -16px -8px' }}>{footer}</div> : null}
+    <Card phone flush={!!count} gap={0} title={<>{title}<span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span></>}>
+      {count ? <div style={{ display: 'flex', flexDirection: 'column' }}>{children}</div> : <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} />}
+      {count && footer ? <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, boxShadow: 'inset 0 1px 0 var(--border-light)' }}>{footer}</div> : null}
     </Card>
   );
 }
@@ -105,7 +105,7 @@ function OwnerActions({ children }) {
 
 /** Label and value rows of a record on the phone. */
 function OwnerFacts({ rows }) {
-  return <Card boxed padding={16}><SummaryList items={rows.map(([label, value]) => ({ label, value }))} /></Card>;
+  return <Card phone><SummaryList items={rows.map(([label, value]) => ({ label, value }))} /></Card>;
 }
 
 /** The approval on the phone (S08 J4, J11 step 2): Trade SYN4810 with its buyer, tonnage, margin at the rates frozen
@@ -130,7 +130,7 @@ export function OwnerApproval({ state = 'Pending approval' }) {
       <OwnerFacts rows={[['Buyer', 'Riverbend Milling'], ['Commodity', 'Maize'], ['Quantity', '1,500 t'], ['Delivery window', 'Jun to Aug 2027'], ['Margin', 'USD 17,920'], ['Margin per t', 'USD 11.95'],
         ['Submitted by', 'J. Tembo'], ['Submitted', '25 Sep 2026, 16:40 CAT'], ...(approved ? [['Approved by', 'T. Mwila'], ['Approved', '26 Sep 2026, 07:20 CAT']] : [])]} />
       <OwnerCard title="Purchase legs" count={3} objects="purchase legs">
-        <div style={{ padding: '0 16px' }}><SummaryList items={[{ label: 'A, Lakeview Farms Ltd', value: '700 t' }, { label: 'B, Cameron Estates', value: '500 t' }, { label: 'C, Mpongwe Valley Farms', value: '300 t' }]} /></div>
+        <div style={{ padding: '12px 0 0' }}><SummaryList items={[{ label: 'A, Lakeview Farms Ltd', value: '700 t' }, { label: 'B, Cameron Estates', value: '500 t' }, { label: 'C, Mpongwe Valley Farms', value: '300 t' }]} /></div>
       </OwnerCard>
       {approved ? null : (
         <OwnerActions>

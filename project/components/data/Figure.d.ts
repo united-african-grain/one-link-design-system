@@ -14,7 +14,7 @@ export interface FigureProps {
   deltaSuffix?: React.ReactNode;
   /** body-4 tertiary derivation line: "physical K80M · in-transit K45M". */
   derivation?: React.ReactNode;
-  /** Rows for the derivation popover; presence makes the value clickable (dotted underline). */
+  /** Rows for the derivation popover; presence makes the value clickable (plain, underlined when pointed at). */
   derivationRows?: Array<{ label: React.ReactNode; value: React.ReactNode; total?: boolean }>;
   tone?: 'primary' | string;
   valueColor?: string;

@@ -509,7 +509,7 @@ function loadComponent(file, names, deps = {}) {
   const R = { createElement: (type, props, ...children) => ({ type: typeof type === 'function' ? type.name : type, props: props || {}, children: children.flat() }), Fragment: 'Fragment' };
   const state = [];
   const all = { React: R, textStyle: (variant) => ({ font: variant }), useInteraction: () => ({ hover: false, down: false, focusVisible: false, handlers: {} }), useState: (v) => { const s = typeof v === 'function' ? v() : v; state.push(s); return [s, () => {}]; },
-    useRef: () => ({ current: null }), useElementWidth: () => 0, NotSet: stub('NotSet'), Icon: stub('Icon'), Button: stub('Button'), Dot: stub('Dot'), MetaParts: stub('MetaParts'), ...deps };
+    useRef: () => ({ current: null }), useElementWidth: () => 0, useMinWidth: () => false, useInteraction: () => ({ handlers: {} }), NotSet: stub('NotSet'), Icon: stub('Icon'), Button: stub('Button'), Dot: stub('Dot'), MetaParts: stub('MetaParts'), ...deps };
   return Function(...Object.keys(all), `${code}\nreturn { ${names.join(', ')} };`)(...Object.values(all));
 }
 const tree = (n) => (n && typeof n === 'object' ? [n, ...(n.children || []).flatMap(tree)] : []);

@@ -1,4 +1,4 @@
-Dense register (36px header, 44px rows). The first column starts and the last ends on the section title's edge. Blue goes to another page (`RefCell`); a figure that opens its working is dark with a fine underline (`FigureCell`); restricted values as RestrictedCell (never blank); derived values as DerivedCell.
+Dense register (36px header, 44px rows). The first column starts and the last ends on the section title's edge. Blue goes to another page (`RefCell`); a figure that opens its working is dark and plain, and underlined when pointed at (`FigureCell`): never a line under every figure. A table wider than its page keeps its last column, the status or the button, in view from 1024px (`keepLast`); restricted values as RestrictedCell (never blank); derived values as DerivedCell.
 
 ```jsx
 <DataTable total={360} pageSize={5}

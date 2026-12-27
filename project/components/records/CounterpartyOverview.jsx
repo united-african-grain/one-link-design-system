@@ -1,13 +1,16 @@
 import React from 'react';
 import { textStyle } from '../core/Text.jsx';
+import { useInteraction } from '../core/Interaction.jsx';
 import { Restricted } from '../data/Restricted.jsx';
 import { RecordHighlights } from './RecordHighlights.jsx';
 
 /** One figure of the overview: its value (or the Restricted mark) and the line saying the day it is for, "As at 01 Oct 2026" (card 1.3: never "As of"). A figure
-    with `onFigure` opens Calculation details, read-only (map UX-18), so its value is a link, never a button. */
+    with `onFigure` opens Calculation details, read-only (map UX-18), so its value is a link, never a button:
+    plain, and underlined when pointed at. */
 function OverviewFigure({ figure, onFigure }) {
+  const { hover, focusVisible, handlers } = useInteraction();
   const value = figure.restricted ? <Restricted />
-    : onFigure ? <a href="#" data-figure-link={figure.key} onClick={(e) => { e.preventDefault(); onFigure(figure.key); }} style={{ color: 'inherit', textDecoration: 'none', borderBottom: '1px dotted var(--content-quaternary)' }}>{figure.value}</a>
+    : onFigure ? <a href="#" data-figure-link={figure.key} {...handlers} onClick={(e) => { e.preventDefault(); onFigure(figure.key); }} style={{ color: 'inherit', textDecoration: 'none', borderBottom: `1px solid ${hover || focusVisible ? 'var(--content-secondary)' : 'transparent'}` }}>{figure.value}</a>
     : figure.value;
   return (
     <span data-figure={figure.key} data-restricted={figure.restricted || undefined} style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>

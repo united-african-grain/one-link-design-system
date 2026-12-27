@@ -20,10 +20,17 @@ const has = (n, attr) => flat(n).find((x) => x.props && attr in x.props);
 
 describe('the look', () => {
   const Card = load('data/Card.jsx', 'Card');
-  test('a section has no box, and its title sits over a line', () => {
+  test('a section has no box, and a line stands over its title, darker than the lines between rows', () => {
     const el = Card({ title: 'Products', children: [] });
     for (const k of ['background', 'boxShadow', 'padding', 'borderRadius']) assert.equal(el.props.style[k], undefined, k);
-    assert.equal(has(el, 'data-card-head').props.style.boxShadow, 'inset 0 -1px 0 var(--border)');
+    assert.equal(has(el, 'data-card-head').props.style.boxShadow, 'inset 0 1px 0 color-mix(in srgb, var(--content-primary) 24%, transparent)');
+  });
+  test('no figure is underlined until it is pointed at', () => {
+    for (const f of ['data/Figure.jsx', 'data/DataTable.jsx', 'records/CounterpartyOverview.jsx']) {
+      const src = readFileSync(new URL(`../project/components/${f}`, import.meta.url), 'utf8');
+      assert.doesNotMatch(src, /dotted/, f);
+      assert.match(src, /hover \|\| focusVisible/, f);
+    }
   });
   test('a card pressed as a whole keeps its box and has no line', () => {
     const el = Card({ title: 'White maize', interactive: true, children: [] });

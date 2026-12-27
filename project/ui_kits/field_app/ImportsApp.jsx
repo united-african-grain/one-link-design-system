@@ -37,7 +37,7 @@ function ImAppPhone({ title, who = 'ops', area, task = false, initials = 'MC', c
 /** A phone row: the record as a link, a line under it, and what sits at the right. */
 function ImAppRow({ title, sub, right, first }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 16px', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 0', boxShadow: first ? 'none' : 'inset 0 1px 0 var(--border-light)' }}>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         {title}
         <Text variant="body-4" tone="secondary" tabular style={{ overflowWrap: 'anywhere' }}>{sub}</Text>
@@ -50,8 +50,8 @@ function ImAppRow({ title, sub, right, first }) {
 /** A phone card with its title and count; empty keeps the title and reads "No [objects] to display." */
 function ImAppCard({ title, count, objects, children }) {
   return (
-    <Card boxed gap={8} padding={16} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>}>
-      {count === 0 ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} /> : <div style={{ margin: '0 -16px', display: 'flex', flexDirection: 'column' }}>{children}</div>}
+    <Card phone flush={!!count} gap={0} title={<>{title}{count != null ? <span style={{ display: 'inline-flex', verticalAlign: 'text-bottom', marginLeft: 8 }}><Count>{count}</Count></span> : null}</>}>
+      {count === 0 ? <EmptyState title={`No ${objects} to display.`} style={{ padding: '8px 0' }} /> : <div style={{ display: 'flex', flexDirection: 'column' }}>{children}</div>}
     </Card>
   );
 }
@@ -66,10 +66,10 @@ export function ImportScheduleApp({ state = 'Schedule' }) {
       <ImAppPhone title={leg.id} task>
         <CaptureStatus online pending={0} />
         <ConditionBanner>Arrived at Kazungula border 24 Sep 2026, 11:20. Not departed.</ConditionBanner>
-        <Card boxed padding={16} gap={8}>
+        <Card phone gap={8}>
           <SummaryList items={[{ label: 'Mill', value: 'Riverbend Milling, Lusaka' }, { label: 'Truck', value: leg.truck }, { label: 'Transporter', value: leg.transporter }, { label: 'Loaded', value: `${leg.loaded} t` }]} />
         </Card>
-        <Card boxed title="Checkpoints" padding={16} gap={0}><CheckpointTimeline variant="list" checkpoints={IM_CHECKPOINTS['KAL-11']} /></Card>
+        <Card phone title="Checkpoints" gap={0}><CheckpointTimeline variant="list" checkpoints={IM_CHECKPOINTS['KAL-11']} /></Card>
         <div style={{ marginTop: 'auto', paddingTop: 16 }}><PressButton kind="large" variant="primary" fullWidth>Record offload</PressButton></div>
       </ImAppPhone>
     );
@@ -83,13 +83,13 @@ export function ImportScheduleApp({ state = 'Schedule' }) {
         const b = imBlocking(ls);
         return (
           <ImAppCard key={m.id} title={m.mill} count={ls.length} objects="legs">
-            <div style={{ padding: '0 16px 8px' }}><SummaryList items={[{ label: 'Vessel', value: m.vessel }, { label: 'Allocation', value: `${m.allocation} t` }, { label: 'Cannot invoice yet', value: b.words }]} /></div>
+            <div style={{ padding: '12px 0' }}><SummaryList items={[{ label: 'Vessel', value: m.vessel }, { label: 'Allocation', value: `${m.allocation} t` }, { label: 'Cannot invoice yet', value: b.words }]} /></div>
             {ls.map((l) => (
               <ImAppRow key={l.id} first={false} title={<HmLink>{l.id}</HmLink>} sub={`${l.truck}, loaded ${l.loaded} t${l.offloaded ? `, offloaded ${l.offloaded} t` : ''}`} right={<ImCheckpointCell leg={l} />} />
             ))}
           </ImAppCard>
         );
-      }) : <Card boxed><EmptyState title="No legs to display." /></Card>}
+      }) : <Card phone><EmptyState title="No legs to display." /></Card>}
     </ImAppPhone>
   );
 }
@@ -109,7 +109,7 @@ export function RecordOffloadApp({ state = 'Weight entered' }) {
   return (
     <ImAppPhone title="Record offload" task>
       <CaptureStatus online={!queued} pending={sending ? 1 : 0} />
-      <Card boxed padding={16} gap={8}>
+      <Card phone gap={8}>
         <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Text variant="body-4" tone="secondary">Truck leg</Text>
           <Text variant="heading-3" strong tabular>{leg.id}</Text>
@@ -117,13 +117,13 @@ export function RecordOffloadApp({ state = 'Weight entered' }) {
         <SummaryList items={[{ label: 'Mill', value: 'Riverbend Milling, Lusaka' }, { label: 'Loaded', value: `${leg.loaded} t` }]} />
       </Card>
       {recorded ? <Banner tone="success">Offload recorded.</Banner> : null}
-      <Card boxed padding={16} gap={16}>
+      <Card phone gap={16}>
         <Field label="Offloaded weight (t)" required error={missing ? 'Offloaded weight must be a weight in tonnes.' : null}>
-          <Input size="large" inputMode="decimal" align="right" defaultValue={weight} invalid={missing} disabled={sending || recorded} />
+          <Input size="phone" inputMode="decimal" align="right" defaultValue={weight} invalid={missing} disabled={sending || recorded} />
         </Field>
-        <Field label="Source" required><Select options={IM_OFFLOAD_SOURCES} defaultValue={CHECKPOINT_SOURCES['mill-call'].word} disabled={sending || recorded} /></Field>
+        <Field label="Source" required><Select size="phone" options={IM_OFFLOAD_SOURCES} defaultValue={CHECKPOINT_SOURCES['mill-call'].word} disabled={sending || recorded} /></Field>
       </Card>
-      <Card boxed padding={16} gap={8}>
+      <Card phone gap={8}>
         <SummaryList items={[{ label: 'Difference', value: diff, strong: true }, { label: 'Loss allowance', value: IM_LOSS_ALLOWANCE.words }]} />
         <ImOutcomeMark outcome={outcome} />
       </Card>

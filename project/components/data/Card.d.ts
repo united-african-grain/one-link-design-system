@@ -12,8 +12,10 @@ export interface CardProps {
   commodityColor2?: string;
   /** Hover/press effects on. */
   interactive?: boolean;
-  /** Keeps the box on a card that is not pressed: the phone app only. */
-  boxed?: boolean;
+  /** A section of the phone app: heading-4 title, 16px above it, 12px under its line. */
+  phone?: boolean;
+  /** Its content is rows with their own space above and below: the first starts right under the line. */
+  flush?: boolean;
   /** Closed/complete record: title quaternary. */
   closed?: boolean;
   padding?: number;

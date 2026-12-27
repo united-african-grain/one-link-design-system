@@ -19,10 +19,10 @@ export function Field({ label, hint, error, required = false, htmlFor, children,
 /** What a focused field wears, shared by Input, Select, SearchField and RecordSearch. */
 export const FOCUS_RING = 'inset 0 0 0 1px var(--content-accent-brand), 0 0 0 3px color-mix(in srgb, var(--content-accent-brand) 16%, transparent)';
 
-function controlStyle({ focus, hover, invalid, disabled, multiline, select, align, large }) {
+function controlStyle({ focus, hover, invalid, disabled, multiline, select, align, large, phone }) {
   const ring = invalid ? 'inset 0 0 0 1px var(--error-strong)' : focus ? (large ? 'inset 0 0 0 1px var(--border), 0 0 0 4px var(--grouped-light)' : FOCUS_RING) : large ? 'inset 0 0 0 0 transparent' : `inset 0 0 0 1px ${hover ? 'var(--content-quaternary)' : 'var(--border)'}`;
   return {
-    boxSizing: 'border-box', display: 'block', width: '100%', minWidth: 0, height: multiline ? 'auto' : large ? 48 : 36, minHeight: multiline ? 88 : undefined, margin: 0,
+    boxSizing: 'border-box', display: 'block', width: '100%', minWidth: 0, height: multiline ? 'auto' : large ? 48 : phone ? 44 : 36, minHeight: multiline ? 88 : undefined, margin: 0,
     padding: multiline ? '10px 12px' : select ? '0 36px 0 12px' : large ? '0 14px' : '0 12px', border: 0, borderRadius: large ? 'var(--radius-sm)' : 'var(--radius-xs)', outline: 'none', appearance: 'none', WebkitAppearance: 'none',
     background: disabled ? 'var(--grouped-light)' : focus || !large ? 'var(--elevated)' : hover ? 'color-mix(in srgb, var(--hover-mix-light), var(--grouped))' : 'var(--grouped-light)',
     color: disabled ? 'var(--content-disabled)' : 'var(--content-primary)', boxShadow: disabled ? 'none' : ring, resize: multiline ? 'vertical' : undefined,
@@ -39,19 +39,19 @@ function useControlState() {
 }
 
 /** Text input or textarea (multiline): 36px, radius 10, white with a 1px border; focus is a brand border and a 3px halo. Size large
-    (48px, radius 12, grouped-light) is the signed-out screens; invalid is a 1px error-strong ring. The twin of input[olInput] and textarea[olInput]. */
+    (48px, radius 12, grouped-light) is the signed-out screens; size phone is the same white field at 44px, for a thumb; invalid is a 1px error-strong ring. The twin of input[olInput] and textarea[olInput]. */
 export function Input({ multiline = false, invalid = false, align, size = 'medium', disabled = false, style, ...rest }) {
   const { focus, hover, on } = useControlState();
   const Tag = multiline ? 'textarea' : 'input';
-  return <Tag className="ol-input" aria-invalid={invalid || undefined} disabled={disabled} {...on} {...rest} style={{ ...controlStyle({ focus, hover, invalid, disabled, multiline, align, large: size === 'large' }), ...style }} />;
+  return <Tag className="ol-input" aria-invalid={invalid || undefined} disabled={disabled} {...on} {...rest} style={{ ...controlStyle({ focus, hover, invalid, disabled, multiline, align, large: size === 'large', phone: size === 'phone' }), ...style }} />;
 }
 
 /** Native select with the chevron, styled as Input. The twin of select[olInput] inside ol-select. */
-export function Select({ options = [], invalid = false, disabled = false, style, ...rest }) {
+export function Select({ options = [], invalid = false, disabled = false, size = 'medium', style, ...rest }) {
   const { focus, hover, on } = useControlState();
   return (
     <span style={{ position: 'relative', display: 'block', minWidth: 0 }}>
-      <select className="ol-input" aria-invalid={invalid || undefined} disabled={disabled} {...on} {...rest} style={{ ...controlStyle({ focus, hover, invalid, disabled, select: true }), ...style }}>
+      <select className="ol-input" aria-invalid={invalid || undefined} disabled={disabled} {...on} {...rest} style={{ ...controlStyle({ focus, hover, invalid, disabled, select: true, phone: size === 'phone' }), ...style }}>
         {options.map((o) => { const v = typeof o === 'string' ? { value: o, label: o } : o; return <option key={v.value} value={v.value} disabled={v.disabled}>{v.label}</option>; })}
       </select>
       <Icon name="chevron-down" size={16} color={disabled ? 'var(--content-disabled)' : 'var(--content-secondary)'} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />

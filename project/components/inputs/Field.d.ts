@@ -19,8 +19,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   invalid?: boolean;
   /** right for figures: tabular. */
   align?: 'left' | 'right';
-  /** large (48px) on the signed-out screens, as the app's sign-in uses. */
-  size?: 'medium' | 'large';
+  /** large (48px) on the signed-out screens, as the app's sign-in uses; phone (44px) on the phone app's signed-in screens. */
+  size?: 'medium' | 'large' | 'phone';
   style?: React.CSSProperties;
 }
 export function Input(props: InputProps): JSX.Element;
@@ -29,6 +29,8 @@ export interface SelectOption { value: string; label: React.ReactNode; disabled?
 export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'style'> {
   options: Array<string | SelectOption>;
   invalid?: boolean;
+  /** phone (44px) on the phone app's signed-in screens. */
+  size?: 'medium' | 'phone';
   style?: React.CSSProperties;
 }
 export function Select(props: SelectProps): JSX.Element;
